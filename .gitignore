@@ -1,0 +1,35 @@
+﻿# dependencies / build
+node_modules/
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+.vercel/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# media (uploads go to Cloudflare R2; local fallback dir)
+media/
+public/media/
+
+# generated
+public/robots.txt
+public/sitemap*.xml
+
+# WordPress export - may contain personal data
+migration/
+
+# tests
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
