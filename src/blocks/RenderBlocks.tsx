@@ -1,51 +1,51 @@
-import React, { Fragment } from 'react'
+import React from 'react'
 
 import type { Page } from '@/payload-types'
 
-import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
-import { CallToActionBlock } from '@/blocks/CallToAction/Component'
-import { ContentBlock } from '@/blocks/Content/Component'
-import { FormBlock } from '@/blocks/Form/Component'
-import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { ComingSoonBlock } from '@/blocks/ComingSoon/Component'
+import { FeaturesBlock } from '@/blocks/Features/Component'
+import { FormBlock, type FormBlockType } from '@/blocks/Form/Component'
+import { GalleryPreviewBlock } from '@/blocks/GalleryPreview/Component'
+import { HeroBlock } from '@/blocks/Hero/Component'
+import { ReviewsPreviewBlock } from '@/blocks/ReviewsPreview/Component'
+import { TextImageBlock } from '@/blocks/TextImage/Component'
+import { TicketBlock } from '@/blocks/Ticket/Component'
 
-const blockComponents = {
-  archive: ArchiveBlock,
-  content: ContentBlock,
-  cta: CallToActionBlock,
-  formBlock: FormBlock,
-  mediaBlock: MediaBlock,
-}
+type Block = Page['layout'][number]
 
-export const RenderBlocks: React.FC<{
-  blocks: Page['layout'][0][]
-}> = (props) => {
-  const { blocks } = props
-
-  const hasBlocks = blocks && Array.isArray(blocks) && blocks.length > 0
-
-  if (hasBlocks) {
-    return (
-      <Fragment>
-        {blocks.map((block, index) => {
-          const { blockType } = block
-
-          if (blockType && blockType in blockComponents) {
-            const Block = blockComponents[blockType]
-
-            if (Block) {
-              return (
-                <div className="my-16" key={index}>
-                  {/* @ts-expect-error there may be some mismatch between the expected types here */}
-                  <Block {...block} disableInnerContainer />
-                </div>
-              )
-            }
-          }
-          return null
-        })}
-      </Fragment>
-    )
+const renderBlock = (block: Block) => {
+  switch (block.blockType) {
+    case 'hero':
+      return <HeroBlock {...block} />
+    case 'textImage':
+      return <TextImageBlock {...block} />
+    case 'features':
+      return <FeaturesBlock {...block} />
+    case 'galleryPreview':
+      return <GalleryPreviewBlock {...block} />
+    case 'reviewsPreview':
+      return <ReviewsPreviewBlock {...block} />
+    case 'ticket':
+      return <TicketBlock {...block} />
+    case 'comingSoon':
+      return <ComingSoonBlock {...block} />
+    case 'formBlock':
+      // Not styled yet: the recruitment form is a later stage.
+      return (
+        <div className="section">
+          <FormBlock {...(block as unknown as FormBlockType)} />
+        </div>
+      )
+    default:
+      return null
   }
-
-  return null
 }
+
+export const RenderBlocks: React.FC<{ blocks?: Page['layout'] | null }> = ({ blocks }) => (
+  <>
+    {blocks?.map((block, index) => (
+      // Fragments keep sections as direct siblings, which the section spacing relies on.
+      <React.Fragment key={block.id ?? index}>{renderBlock(block)}</React.Fragment>
+    ))}
+  </>
+)

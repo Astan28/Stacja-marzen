@@ -1,9 +1,9 @@
 import type React from 'react'
-import type { Page, Post } from '@/payload-types'
 
-import { getCachedDocument } from '@/utilities/getDocument'
-import { getCachedRedirects } from '@/utilities/getRedirects'
 import { notFound, redirect } from 'next/navigation'
+
+import { getCachedRedirects } from '@/utilities/getRedirects'
+import { pagePath } from '@/utilities/resolveLink'
 
 interface Props {
   disableNotFound?: boolean
@@ -14,32 +14,19 @@ interface Props {
 export const PayloadRedirects: React.FC<Props> = async ({ disableNotFound, url }) => {
   const redirects = await getCachedRedirects()()
 
-  const redirectItem = redirects.find((redirect) => redirect.from === url)
+  const redirectItem = redirects.find((item) => item.from === url)
 
   if (redirectItem) {
     if (redirectItem.to?.url) {
       redirect(redirectItem.to.url)
     }
 
-    let redirectUrl: string
+    // getRedirects uses depth 1, so the referenced page arrives as an object.
+    const target = redirectItem.to?.reference?.value
 
-    if (typeof redirectItem.to?.reference?.value === 'string') {
-      const collection = redirectItem.to?.reference?.relationTo
-      const id = redirectItem.to?.reference?.value
-
-      const document = (await getCachedDocument(collection, id)()) as Page | Post
-      redirectUrl = `${redirectItem.to?.reference?.relationTo !== 'pages' ? `/${redirectItem.to?.reference?.relationTo}` : ''}/${
-        document?.slug
-      }`
-    } else {
-      redirectUrl = `${redirectItem.to?.reference?.relationTo !== 'pages' ? `/${redirectItem.to?.reference?.relationTo}` : ''}/${
-        typeof redirectItem.to?.reference?.value === 'object'
-          ? redirectItem.to?.reference?.value?.slug
-          : ''
-      }`
+    if (typeof target === 'object' && target?.slug) {
+      redirect(pagePath(target.slug))
     }
-
-    if (redirectUrl) redirect(redirectUrl)
   }
 
   if (disableNotFound) return null

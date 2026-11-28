@@ -1,0 +1,258 @@
+/**
+ * Fills an empty database with the content from the mockups: `pnpm seed`.
+ * Safe to run again: it adds only what is missing and never overwrites edits.
+ */
+import path from 'path'
+import { getPayload } from 'payload'
+import { fileURLToPath } from 'url'
+
+import config from '../../payload.config'
+import {
+  aboutParagraphs,
+  comingSoonPages,
+  features,
+  images,
+  type PageSlug,
+  reviews,
+  siteSettings,
+} from './content'
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
+const imageDir = path.resolve(dirname, '../../../design/img')
+
+// There is no Next.js server in this process, so page cache hooks must stay off.
+const context = { disableRevalidate: true }
+
+const payload = await getPayload({ config })
+
+const ensureImage = async (key: keyof typeof images): Promise<number> => {
+  const { file, alt, ...focal } = images[key]
+  const existing = await payload.find({
+    collection: 'media',
+    where: { alt: { equals: alt } },
+    limit: 1,
+    depth: 0,
+  })
+
+  if (existing.docs[0]) return existing.docs[0].id
+
+  const created = await payload.create({
+    collection: 'media',
+    data: { alt, ...('focalX' in focal ? { focalX: focal.focalX, focalY: 50 } : {}) },
+    filePath: path.join(imageDir, file),
+    context,
+  })
+
+  return created.id
+}
+
+const ensureReview = async (review: (typeof reviews)[number], order: number): Promise<number> => {
+  const existing = await payload.find({
+    collection: 'reviews',
+    where: { name: { equals: review.name } },
+    limit: 1,
+    depth: 0,
+  })
+
+  if (existing.docs[0]) return existing.docs[0].id
+
+  const created = await payload.create({
+    collection: 'reviews',
+    data: { ...review, rating: 5, order },
+    context,
+  })
+
+  return created.id
+}
+
+const findPageId = async (slug: string): Promise<number | undefined> => {
+  const result = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: slug } },
+    limit: 1,
+    depth: 0,
+    draft: true,
+  })
+
+  return result.docs[0]?.id
+}
+
+const media = {
+  logo: await ensureImage('logo'),
+  hero: await ensureImage('hero'),
+  about: await ensureImage('about'),
+  hall: await ensureImage('hall'),
+  corridor: await ensureImage('corridor'),
+  train: await ensureImage('train'),
+}
+
+const reviewIds: number[] = []
+for (const [index, review] of reviews.entries()) {
+  reviewIds.push(await ensureReview(review, index + 1))
+}
+
+const pageIds = {} as Record<PageSlug, number>
+for (const { slug, title } of comingSoonPages) {
+  pageIds[slug] =
+    (await findPageId(slug)) ??
+    (
+      await payload.create({
+        collection: 'pages',
+        data: {
+          title,
+          slug,
+          generateSlug: false,
+          _status: 'published',
+          layout: [{ blockType: 'comingSoon', heading: title }],
+        },
+        context,
+      })
+    ).id
+}
+
+const toPage = (slug: PageSlug, label: string) => ({
+  label,
+  type: 'reference' as const,
+  reference: pageIds[slug],
+})
+
+const paragraph = (text: string) => ({
+  type: 'paragraph',
+  version: 1,
+  direction: 'ltr' as const,
+  format: '' as const,
+  indent: 0,
+  textFormat: 0,
+  children: [{ type: 'text', version: 1, text, detail: 0, format: 0, mode: 'normal', style: '' }],
+})
+
+if (!(await findPageId('home'))) {
+  await payload.create({
+    collection: 'pages',
+    data: {
+      title: 'Strona główna',
+      slug: 'home',
+      generateSlug: false,
+      _status: 'published',
+      meta: {
+        description:
+          'Niepubliczny żłobek we Wrocławiu dla dzieci od 1 do 3 lat. Bezpieczeństwo, zabawa i wszechstronny rozwój każdego dnia.',
+        image: media.hero,
+      },
+      layout: [
+        {
+          blockType: 'hero',
+          eyebrow: 'Od małych kroków do wielkich skoków',
+          title: 'Żłobek\nStacja Marzeń',
+          description:
+            'Niepubliczna placówka we Wrocławiu dla dzieci od 1 do 3 lat. Bezpieczeństwo, zabawa i wszechstronny rozwój każdego dnia.',
+          button: toPage('rekrutacja', 'Zapisz dziecko'),
+          showPhoneButton: true,
+          image: media.hero,
+        },
+        {
+          blockType: 'textImage',
+          anchor: 'o-nas',
+          heading: 'O nas',
+          body: {
+            root: {
+              type: 'root',
+              version: 1,
+              direction: 'ltr',
+              format: '',
+              indent: 0,
+              children: aboutParagraphs.map(paragraph),
+            },
+          },
+          image: media.about,
+        },
+        {
+          blockType: 'features',
+          anchor: 'oferta',
+          heading: 'Dlaczego warto nas wybrać?',
+          items: features.map((item) => ({ ...item })),
+        },
+        {
+          blockType: 'galleryPreview',
+          anchor: 'zdjecia',
+          heading: 'Zajrzyj do środka',
+          subtitle: 'Sale, zabawki i codzienność w Stacji Marzeń.',
+          images: [media.hall, media.corridor, media.train],
+          links: [
+            { link: toPage('zdjecia', 'Z życia żłobka') },
+            { link: toPage('zdjecia-placowki', 'Zdjęcia placówki') },
+          ],
+        },
+        {
+          blockType: 'reviewsPreview',
+          anchor: 'opinie',
+          heading: 'Co mówią rodzice',
+          ratingSummary: '5,0 / 5 · 10 opinii w Google',
+          reviews: reviewIds.slice(0, 3),
+          button: toPage('opinie', 'Wszystkie opinie'),
+        },
+        {
+          blockType: 'ticket',
+          anchor: 'rekrutacja',
+          eyebrow: 'Bilet do Stacji Marzeń',
+          heading: 'Zapisy trwają na bieżąco',
+          description:
+            'Wypełnij krótki formularz albo zadzwoń i umów się na wizytę. Chętnie oprowadzimy i odpowiemy na wszystkie pytania.',
+          button: toPage('rekrutacja', 'Wypełnij formularz'),
+        },
+      ],
+    },
+    context,
+  })
+}
+
+const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+if (!settings.phone) {
+  await payload.updateGlobal({
+    slug: 'site-settings',
+    data: { ...siteSettings, logo: media.logo },
+    context,
+  })
+}
+
+const header = await payload.findGlobal({ slug: 'header', depth: 0 })
+if (!header.navItems?.length) {
+  const item = (slug: PageSlug, label: string) => ({
+    label,
+    link: { type: 'reference' as const, reference: pageIds[slug] },
+  })
+
+  await payload.updateGlobal({
+    slug: 'header',
+    data: {
+      navItems: [
+        { label: 'O nas', link: { type: 'custom', url: '/#o-nas' } },
+        item('rekrutacja', 'Rekrutacja'),
+        item('adaptacja', 'Adaptacja'),
+        {
+          label: 'Oferta',
+          subItems: [
+            { link: toPage('cennik', 'Cennik') },
+            { link: toPage('zajecia', 'Zajęcia') },
+            { link: toPage('oferta-dodatkowa', 'Oferta dodatkowa') },
+          ],
+        },
+        item('zdjecia', 'Zdjęcia'),
+        {
+          label: 'Strefa rodzica',
+          subItems: [
+            { link: toPage('plan-dnia', 'Plan dnia') },
+            { link: toPage('zdjecia-placowki', 'Zdjęcia placówki') },
+            { link: toPage('do-pobrania', 'Do pobrania') },
+          ],
+        },
+        item('kontakt', 'Kontakt'),
+      ],
+      cta: toPage('rekrutacja', 'Zapisz dziecko'),
+    },
+    context,
+  })
+}
+
+payload.logger.info('Dane startowe gotowe.')
+process.exit(0)

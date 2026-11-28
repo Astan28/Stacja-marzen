@@ -13,8 +13,12 @@ next-env.d.ts
 !.env.example
 
 # media (uploads go to Cloudflare R2; local fallback dir)
-media/
-public/media/
+# Anchored on purpose: a bare `media/` also matches src/components/Media on Windows.
+/media/
+/public/media/
+
+# typescript
+*.tsbuildinfo
 
 # generated
 public/robots.txt
@@ -22,6 +26,10 @@ public/sitemap*.xml
 
 # WordPress export - may contain personal data
 migration/
+
+# Local only: mockups with photos of children, and notes for the client
+/design/
+/docs/
 
 # tests
 /test-results/

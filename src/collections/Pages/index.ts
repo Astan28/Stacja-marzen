@@ -2,12 +2,14 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-import { Archive } from '../../blocks/ArchiveBlock/config'
-import { CallToAction } from '../../blocks/CallToAction/config'
-import { Content } from '../../blocks/Content/config'
+import { ComingSoon } from '../../blocks/ComingSoon/config'
+import { Features } from '../../blocks/Features/config'
 import { FormBlock } from '../../blocks/Form/config'
-import { MediaBlock } from '../../blocks/MediaBlock/config'
-import { hero } from '@/heros/config'
+import { GalleryPreview } from '../../blocks/GalleryPreview/config'
+import { Hero } from '../../blocks/Hero/config'
+import { ReviewsPreview } from '../../blocks/ReviewsPreview/config'
+import { TextImage } from '../../blocks/TextImage/config'
+import { Ticket } from '../../blocks/Ticket/config'
 import { slugField } from 'payload'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
@@ -23,6 +25,7 @@ import {
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
+  labels: { singular: 'Strona', plural: 'Strony' },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -39,47 +42,45 @@ export const Pages: CollectionConfig<'pages'> = {
   admin: {
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
-      url: ({ data, req }) =>
-        generatePreviewPath({
-          slug: data?.slug,
-          collection: 'pages',
-          req,
-        }),
+      url: ({ data }) => generatePreviewPath({ slug: data?.slug }),
     },
-    preview: (data, { req }) =>
-      generatePreviewPath({
-        slug: data?.slug as string,
-        collection: 'pages',
-        req,
-      }),
+    preview: (data) => generatePreviewPath({ slug: data?.slug as string }),
     useAsTitle: 'title',
   },
   fields: [
     {
       name: 'title',
       type: 'text',
+      label: 'Tytuł',
       required: true,
     },
     {
       type: 'tabs',
       tabs: [
         {
-          fields: [hero],
-          label: 'Hero',
-        },
-        {
           fields: [
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              label: 'Sekcje',
+              labels: { singular: 'sekcję', plural: 'Sekcje' },
+              blocks: [
+                Hero,
+                TextImage,
+                Features,
+                GalleryPreview,
+                ReviewsPreview,
+                Ticket,
+                ComingSoon,
+                FormBlock,
+              ],
               required: true,
               admin: {
                 initCollapsed: true,
               },
             },
           ],
-          label: 'Content',
+          label: 'Treść',
         },
         {
           name: 'meta',
@@ -113,6 +114,7 @@ export const Pages: CollectionConfig<'pages'> = {
     {
       name: 'publishedAt',
       type: 'date',
+      label: 'Data publikacji',
       admin: {
         position: 'sidebar',
       },

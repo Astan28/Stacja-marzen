@@ -1,43 +1,31 @@
-import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
+import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, PayloadRequest } from 'payload'
 
 import { revalidatePath, revalidateTag } from 'next/cache'
 
 import type { Page } from '../../../payload-types'
 
-export const revalidatePage: CollectionAfterChangeHook<Page> = ({
-  doc,
-  previousDoc,
-  req: { payload, context },
-}) => {
-  if (!context.disableRevalidate) {
-    if (doc._status === 'published') {
-      const path = doc.slug === 'home' ? '/' : `/${doc.slug}`
+// The menu, redirects and sections on other pages all link to a page by its address,
+// so a change to one page has to refresh the whole site.
+const refreshSite = ({ payload }: PayloadRequest) => {
+  payload.logger.info('Revalidating the site after a page change')
 
-      payload.logger.info(`Revalidating page at path: ${path}`)
+  revalidateTag('global_header', { expire: 0 })
+  revalidateTag('redirects', { expire: 0 })
+  revalidateTag('pages-sitemap', 'max')
+  revalidatePath('/', 'layout')
+}
 
-      revalidatePath(path)
-      revalidateTag('pages-sitemap', 'max')
-    }
+export const revalidatePage: CollectionAfterChangeHook<Page> = ({ doc, previousDoc, req }) => {
+  // Draft saves of a never published page change nothing visitors can see.
+  const isPublic = doc._status === 'published' || previousDoc?._status === 'published'
 
-    // If the page was previously published, we need to revalidate the old path
-    if (previousDoc?._status === 'published' && doc._status !== 'published') {
-      const oldPath = previousDoc.slug === 'home' ? '/' : `/${previousDoc.slug}`
+  if (!req.context.disableRevalidate && isPublic) refreshSite(req)
 
-      payload.logger.info(`Revalidating old page at path: ${oldPath}`)
-
-      revalidatePath(oldPath)
-      revalidateTag('pages-sitemap', 'max')
-    }
-  }
   return doc
 }
 
-export const revalidateDelete: CollectionAfterDeleteHook<Page> = ({ doc, req: { context } }) => {
-  if (!context.disableRevalidate) {
-    const path = doc?.slug === 'home' ? '/' : `/${doc?.slug}`
-    revalidatePath(path)
-    revalidateTag('pages-sitemap', 'max')
-  }
+export const revalidateDelete: CollectionAfterDeleteHook<Page> = ({ doc, req }) => {
+  if (!req.context.disableRevalidate) refreshSite(req)
 
   return doc
 }

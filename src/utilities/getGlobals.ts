@@ -12,6 +12,8 @@ async function getGlobal<T extends Global>(slug: T, depth = 0): Promise<DataFrom
   const global = await payload.findGlobal({
     slug,
     depth,
+    // Read as a visitor would, so links to unpublished pages stay unresolved and are not shown.
+    overrideAccess: false,
   })
 
   return global

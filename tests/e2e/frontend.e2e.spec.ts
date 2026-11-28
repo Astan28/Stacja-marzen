@@ -1,17 +1,143 @@
-import { test, expect, Page } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 
-test.describe('Frontend', () => {
-  let page: Page
+// Needs a running database filled with `pnpm seed`.
 
-  test.beforeAll(async ({ browser }, testInfo) => {
-    const context = await browser.newContext()
-    page = await context.newPage()
+const pageLinks = [
+  '/rekrutacja',
+  '/adaptacja',
+  '/cennik',
+  '/zajecia',
+  '/oferta-dodatkowa',
+  '/zdjecia',
+  '/zdjecia-placowki',
+  '/plan-dnia',
+  '/do-pobrania',
+  '/kontakt',
+  '/opinie',
+]
+
+const horizontalOverflow = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+
+/** Visible links and buttons smaller than the 44px touch target. */
+const smallTargets = (page: Page) =>
+  page.evaluate(() =>
+    Array.from(document.querySelectorAll<HTMLElement>('header a, header button, main a, footer a'))
+      .filter((element) => element.offsetParent !== null)
+      .filter((element) => {
+        const { width, height } = element.getBoundingClientRect()
+        return width < 44 || height < 43.5
+      })
+      .map((element) => element.textContent?.trim()),
+  )
+
+test.describe('home page', () => {
+  test('shows every section and loads all images', async ({ page }) => {
+    await page.goto('/')
+
+    await expect(page).toHaveTitle(/Stacja Marzeń/)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pl')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Stacja Marzeń')
+
+    for (const heading of [
+      'O nas',
+      'Dlaczego warto nas wybrać?',
+      'Zajrzyj do środka',
+      'Co mówią rodzice',
+      'Zapisy trwają na bieżąco',
+    ]) {
+      await expect(
+        page.getByRole('heading', { level: 2, name: heading, exact: true }),
+      ).toBeVisible()
+    }
+
+    await expect(page.getByRole('link', { name: 'Zadzwoń: 735 66 41 41' })).toHaveAttribute(
+      'href',
+      'tel:+48735664141',
+    )
+
+    for (const image of await page.locator('img').all()) {
+      await image.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0)
+    }
   })
 
-  test('can load homepage', async ({ page }) => {
-    await page.goto('http://localhost:3000')
-    await expect(page).toHaveTitle(/Payload Website Template/)
-    const heading = page.locator('h1').first()
-    await expect(heading).toHaveText('Payload Website Template')
+  test('opens and closes a submenu on a wide screen', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden()
+
+    const toggle = page.getByRole('button', { name: 'Oferta' })
+    const link = page.getByRole('link', { name: 'Cennik' })
+
+    await expect(link).toBeHidden()
+    await toggle.click()
+    await expect(link).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(link).toBeHidden()
+    await expect(toggle).toBeFocused()
+
+    await toggle.click()
+    await link.click()
+    await expect(page).toHaveURL('/cennik')
+    await expect(page.getByRole('heading', { level: 1, name: 'Cennik' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Cennik' })).toBeHidden()
+  })
+
+  for (const width of [360, 760, 761, 1280]) {
+    test(`does not scroll sideways at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto('/')
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0)
+    })
+  }
+
+  test('works through the mobile menu', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 })
+    await page.goto('/')
+
+    const about = page.getByRole('navigation').getByRole('link', { name: 'O nas' })
+    await expect(about).toBeHidden()
+
+    await page.getByRole('button', { name: 'Menu', exact: true }).click()
+    await expect(about).toBeVisible()
+    await page.getByRole('button', { name: 'Strefa rodzica' }).click()
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0)
+    expect(await smallTargets(page)).toEqual([])
+
+    await page.getByRole('link', { name: 'Plan dnia' }).click()
+    await expect(page).toHaveURL('/plan-dnia')
+    await expect(about).toBeHidden()
+  })
+})
+
+test.describe('links', () => {
+  for (const path of pageLinks) {
+    test(`${path} exists`, async ({ page }) => {
+      const response = await page.goto(path)
+      expect(response?.status()).toBe(200)
+    })
+  }
+
+  test('every internal link on the home page points to an existing page', async ({
+    page,
+    request,
+  }) => {
+    await page.goto('/')
+    const hrefs = await page
+      .locator('a[href^="/"]')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
+
+    expect(hrefs.length).toBeGreaterThan(0)
+    for (const href of new Set(hrefs)) {
+      expect((await request.get(href)).status(), href).toBe(200)
+    }
+  })
+
+  test('an unknown address answers 404 in Polish', async ({ page }) => {
+    const response = await page.goto('/nie-ma-takiej-strony')
+    expect(response?.status()).toBe(404)
+    await expect(page.getByRole('heading', { name: 'Nie ma takiej strony' })).toBeVisible()
   })
 })

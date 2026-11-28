@@ -3,7 +3,8 @@ services:
   postgres:
     image: postgres:16-alpine
     ports:
-      - '5432:5432'
+      # 5433 avoids a clash with a natively installed PostgreSQL. Reachable from this computer only.
+      - '127.0.0.1:5433:5432'
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres

@@ -1,139 +1,69 @@
 import type { Field, GroupField } from 'payload'
 
-import deepMerge from '@/utilities/deepMerge'
-
-export type LinkAppearances = 'default' | 'outline'
-
-export const appearanceOptions: Record<LinkAppearances, { label: string; value: string }> = {
-  default: {
-    label: 'Default',
-    value: 'default',
-  },
-  outline: {
-    label: 'Outline',
-    value: 'outline',
-  },
+type LinkFieldOptions = {
+  name?: string
+  label?: string
+  /** Show a text field for the link caption. */
+  withText?: boolean
+  required?: boolean
+  admin?: GroupField['admin']
 }
 
-type LinkType = (options?: {
-  appearances?: LinkAppearances[] | false
-  disableLabel?: boolean
-  overrides?: Partial<GroupField>
-}) => Field
+export const linkField = ({
+  name = 'link',
+  label = 'Link',
+  withText = true,
+  required = true,
+  admin = {},
+}: LinkFieldOptions = {}): Field => {
+  const fields: Field[] = []
 
-export const link: LinkType = ({ appearances, disableLabel = false, overrides = {} } = {}) => {
-  const linkResult: GroupField = {
-    name: 'link',
-    type: 'group',
-    admin: {
-      hideGutter: true,
-    },
-    fields: [
-      {
-        type: 'row',
-        fields: [
-          {
-            name: 'type',
-            type: 'radio',
-            admin: {
-              layout: 'horizontal',
-              width: '50%',
-            },
-            defaultValue: 'reference',
-            options: [
-              {
-                label: 'Internal link',
-                value: 'reference',
-              },
-              {
-                label: 'Custom URL',
-                value: 'custom',
-              },
-            ],
-          },
-          {
-            name: 'newTab',
-            type: 'checkbox',
-            admin: {
-              style: {
-                alignSelf: 'flex-end',
-              },
-              width: '50%',
-            },
-            label: 'Open in new tab',
-          },
-        ],
-      },
-    ],
+  if (withText) {
+    fields.push({ name: 'label', type: 'text', label: 'Napis', required })
   }
 
-  const linkTypes: Field[] = [
+  fields.push(
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'type',
+          type: 'radio',
+          label: 'Rodzaj linku',
+          defaultValue: 'reference',
+          options: [
+            { label: 'Strona z tej witryny', value: 'reference' },
+            { label: 'Własny adres', value: 'custom' },
+          ],
+          admin: { layout: 'horizontal', width: '60%' },
+        },
+        {
+          name: 'newTab',
+          type: 'checkbox',
+          label: 'Otwórz w nowej karcie',
+          admin: { width: '40%', style: { alignSelf: 'flex-end' } },
+        },
+      ],
+    },
     {
       name: 'reference',
       type: 'relationship',
-      admin: {
-        condition: (_, siblingData) => siblingData?.type === 'reference',
-      },
-      label: 'Document to link to',
-      relationTo: ['pages', 'posts'],
-      required: true,
+      relationTo: 'pages',
+      label: 'Strona',
+      required,
+      admin: { condition: (_, siblingData) => siblingData?.type !== 'custom' },
     },
     {
       name: 'url',
       type: 'text',
+      label: 'Adres',
+      required,
       admin: {
         condition: (_, siblingData) => siblingData?.type === 'custom',
+        description: 'Na przykład /#o-nas albo https://example.com',
       },
-      label: 'Custom URL',
-      required: true,
     },
-  ]
+  )
 
-  if (!disableLabel) {
-    linkTypes.map((linkType) => ({
-      ...linkType,
-      admin: {
-        ...linkType.admin,
-        width: '50%',
-      },
-    }))
-
-    linkResult.fields.push({
-      type: 'row',
-      fields: [
-        ...linkTypes,
-        {
-          name: 'label',
-          type: 'text',
-          admin: {
-            width: '50%',
-          },
-          label: 'Label',
-          required: true,
-        },
-      ],
-    })
-  } else {
-    linkResult.fields = [...linkResult.fields, ...linkTypes]
-  }
-
-  if (appearances !== false) {
-    let appearanceOptionsToUse = [appearanceOptions.default, appearanceOptions.outline]
-
-    if (appearances) {
-      appearanceOptionsToUse = appearances.map((appearance) => appearanceOptions[appearance])
-    }
-
-    linkResult.fields.push({
-      name: 'appearance',
-      type: 'select',
-      admin: {
-        description: 'Choose how the link should be rendered.',
-      },
-      defaultValue: 'default',
-      options: appearanceOptionsToUse,
-    })
-  }
-
-  return deepMerge(linkResult, overrides)
+  return { name, type: 'group', label, fields, admin }
 }
