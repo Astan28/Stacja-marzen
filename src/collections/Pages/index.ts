@@ -8,6 +8,7 @@ import { Features } from '../../blocks/Features/config'
 import { FormBlock } from '../../blocks/Form/config'
 import { GalleryPreview } from '../../blocks/GalleryPreview/config'
 import { Hero } from '../../blocks/Hero/config'
+import { ReviewsCarousel } from '../../blocks/ReviewsCarousel/config'
 import { ReviewsPreview } from '../../blocks/ReviewsPreview/config'
 import { TextImage } from '../../blocks/TextImage/config'
 import { Ticket } from '../../blocks/Ticket/config'
@@ -71,6 +72,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 Features,
                 GalleryPreview,
                 ReviewsPreview,
+                ReviewsCarousel,
                 Ticket,
                 ContactInfo,
                 ComingSoon,

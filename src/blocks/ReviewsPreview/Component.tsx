@@ -4,9 +4,7 @@ import type { ReviewsPreviewBlock as Props } from '@/payload-types'
 
 import { ButtonLink } from '@/components/ButtonLink'
 import { resolveLink } from '@/utilities/resolveLink'
-
-const starsLabel = (count: number) =>
-  `${count} ${count === 1 ? 'gwiazdka' : count < 5 ? 'gwiazdki' : 'gwiazdek'}`
+import { starsLabel } from '@/utilities/starsLabel'
 
 export const ReviewsPreviewBlock: React.FC<Props> = ({
   heading,

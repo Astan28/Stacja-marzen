@@ -8,6 +8,7 @@ import { FeaturesBlock } from '@/blocks/Features/Component'
 import { FormBlock, type FormBlockType } from '@/blocks/Form/Component'
 import { GalleryPreviewBlock } from '@/blocks/GalleryPreview/Component'
 import { HeroBlock } from '@/blocks/Hero/Component'
+import { ReviewsCarouselBlock } from '@/blocks/ReviewsCarousel/Component'
 import { ReviewsPreviewBlock } from '@/blocks/ReviewsPreview/Component'
 import { TextImageBlock } from '@/blocks/TextImage/Component'
 import { TicketBlock } from '@/blocks/Ticket/Component'
@@ -26,6 +27,8 @@ const renderBlock = (block: Block) => {
       return <GalleryPreviewBlock {...block} />
     case 'reviewsPreview':
       return <ReviewsPreviewBlock {...block} />
+    case 'reviewsCarousel':
+      return <ReviewsCarouselBlock {...block} />
     case 'ticket':
       return <TicketBlock {...block} />
     case 'contactInfo':

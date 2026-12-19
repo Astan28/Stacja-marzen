@@ -20,7 +20,6 @@ export const comingSoonPages = [
   { slug: 'zdjecia-placowki', title: 'Zdjęcia placówki' },
   { slug: 'plan-dnia', title: 'Plan dnia' },
   { slug: 'do-pobrania', title: 'Do pobrania' },
-  { slug: 'opinie', title: 'Opinie rodziców' },
 ] as const
 
 export type PageSlug = (typeof comingSoonPages)[number]['slug']

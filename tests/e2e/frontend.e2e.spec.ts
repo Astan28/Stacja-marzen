@@ -134,6 +134,27 @@ test.describe('kontakt page', () => {
   })
 })
 
+test.describe('opinie page', () => {
+  test('shows a review and lets you page through them', async ({ page }) => {
+    await page.goto('/opinie')
+    const main = page.getByRole('main')
+
+    await expect(
+      main.getByRole('heading', { level: 2, name: 'Opinie rodziców', exact: true }),
+    ).toBeVisible()
+    await expect(main.getByText('Katarzyna')).toBeVisible()
+    await expect(main.getByText('1 z 10')).toBeVisible()
+
+    await main.getByRole('button', { name: 'Następna opinia' }).click()
+    await expect(main.getByText('Donata')).toBeVisible()
+    await expect(main.getByText('2 z 10')).toBeVisible()
+
+    await main.getByRole('button', { name: 'Poprzednia opinia' }).click()
+    await expect(main.getByText('Katarzyna')).toBeVisible()
+    await expect(main.getByText('1 z 10')).toBeVisible()
+  })
+})
+
 test.describe('links', () => {
   for (const path of pageLinks) {
     test(`${path} exists`, async ({ page }) => {

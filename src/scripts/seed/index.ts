@@ -17,9 +17,10 @@ import {
   siteSettings,
 } from './content'
 
-// 'kontakt' is not in PageSlug: it gets real content below instead of a comingSoon
-// placeholder, but its page id is still referenced from the header nav like the others.
-type AllPageSlug = PageSlug | 'kontakt'
+// 'kontakt' and 'opinie' are not in PageSlug: they get real content below instead
+// of a comingSoon placeholder, but their page ids are still referenced elsewhere
+// (the header nav, the home page's reviewsPreview button) like the others.
+type AllPageSlug = PageSlug | 'kontakt' | 'opinie'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const imageDir = path.resolve(dirname, '../../../design/img')
@@ -129,6 +130,28 @@ const paragraph = (text: string) => ({
   textFormat: 0,
   children: [{ type: 'text', version: 1, text, detail: 0, format: 0, mode: 'normal', style: '' }],
 })
+
+pageIds.opinie =
+  (await findPageId('opinie')) ??
+  (
+    await payload.create({
+      collection: 'pages',
+      data: {
+        title: 'Opinie rodziców',
+        slug: 'opinie',
+        generateSlug: false,
+        _status: 'published',
+        layout: [
+          {
+            blockType: 'reviewsCarousel',
+            heading: 'Opinie rodziców',
+            ratingSummary: '5,0 / 5 · 10 opinii w Google',
+          },
+        ],
+      },
+      context,
+    })
+  ).id
 
 if (!(await findPageId('home'))) {
   await payload.create({
@@ -266,6 +289,7 @@ if (!header.navItems?.length) {
             { link: toPage('do-pobrania', 'Do pobrania') },
           ],
         },
+        item('opinie', 'Opinie'),
         item('kontakt', 'Kontakt'),
       ],
       cta: toPage('rekrutacja', 'Zapisz dziecko'),

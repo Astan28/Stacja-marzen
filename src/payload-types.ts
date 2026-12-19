@@ -160,6 +160,7 @@ export interface Page {
     | FeaturesBlock
     | GalleryPreviewBlock
     | ReviewsPreviewBlock
+    | ReviewsCarouselBlock
     | TicketBlock
     | ContactInfoBlock
     | ComingSoonBlock
@@ -408,6 +409,24 @@ export interface Review {
   order?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ReviewsCarouselBlock".
+ */
+export interface ReviewsCarouselBlock {
+  heading: string;
+  /**
+   * Wpisywane ręcznie, np. „5,0 / 5 · 10 opinii w Google”.
+   */
+  ratingSummary?: string | null;
+  /**
+   * Pozwala linkować do sekcji, np. „o-nas” działa jako /#o-nas.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'reviewsCarousel';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -923,6 +942,7 @@ export interface PagesSelect<T extends boolean = true> {
         features?: T | FeaturesBlockSelect<T>;
         galleryPreview?: T | GalleryPreviewBlockSelect<T>;
         reviewsPreview?: T | ReviewsPreviewBlockSelect<T>;
+        reviewsCarousel?: T | ReviewsCarouselBlockSelect<T>;
         ticket?: T | TicketBlockSelect<T>;
         contactInfo?: T | ContactInfoBlockSelect<T>;
         comingSoon?: T | ComingSoonBlockSelect<T>;
@@ -1037,6 +1057,17 @@ export interface ReviewsPreviewBlockSelect<T extends boolean = true> {
         reference?: T;
         url?: T;
       };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ReviewsCarouselBlock_select".
+ */
+export interface ReviewsCarouselBlockSelect<T extends boolean = true> {
+  heading?: T;
+  ratingSummary?: T;
   anchor?: T;
   id?: T;
   blockName?: T;
