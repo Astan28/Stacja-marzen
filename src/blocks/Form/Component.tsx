@@ -5,18 +5,20 @@ import { useRouter } from 'next/navigation'
 import React, { useCallback, useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 import RichText from '@/components/RichText'
-import { Button } from '@/components/ui/button'
-import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
+import { buttonStyles } from '@/components/ButtonLink'
+import { HONEYPOT_FIELD_NAME } from '@/utilities/honeypot'
 
 import { fields } from './fields'
 import { getClientSideURL } from '@/utilities/getURL'
 
 export type FormBlockType = {
+  anchor?: string | null
   blockName?: string
   blockType?: 'formBlock'
-  enableIntro: boolean
+  eyebrow?: string | null
+  heading: string
+  description?: string | null
   form: FormType
-  introContent?: DefaultTypedEditorState
 }
 
 export const FormBlock: React.FC<
@@ -25,10 +27,12 @@ export const FormBlock: React.FC<
   } & FormBlockType
 > = (props) => {
   const {
-    enableIntro,
+    anchor,
+    eyebrow,
+    heading,
+    description,
     form: formFromProps,
     form: { id: formID, confirmationMessage, confirmationType, redirect, submitButtonLabel } = {},
-    introContent,
   } = props
 
   const formMethods = useForm({
@@ -52,10 +56,23 @@ export const FormBlock: React.FC<
       const submitForm = async () => {
         setError(undefined)
 
-        const dataToSend = Object.entries(data).map(([name, value]) => ({
-          field: name,
-          value,
-        }))
+        const { [HONEYPOT_FIELD_NAME]: honeypotValue, ...fieldData } = data as unknown as Record<
+          string,
+          unknown
+        >
+
+        // A real visitor never sees or fills this field; a bot that does gets
+        // the same success screen, but the submission is dropped server-side.
+        if (honeypotValue) {
+          setIsLoading(false)
+          setHasSubmitted(true)
+          return
+        }
+
+        const dataToSend = [
+          ...Object.entries(fieldData).map(([name, value]) => ({ field: name, value })),
+          { field: HONEYPOT_FIELD_NAME, value: '' },
+        ]
 
         // delay loading indicator by 1s
         loadingTimerID = setTimeout(() => {
@@ -114,50 +131,68 @@ export const FormBlock: React.FC<
   )
 
   return (
-    <div className="mx-auto max-w-[48rem]">
-      {enableIntro && introContent && !hasSubmitted && (
-        <RichText className="mb-8 lg:mb-12" data={introContent} />
-      )}
-      <div className="p-4 lg:p-6 border border-border rounded-[0.8rem]">
-        <FormProvider {...formMethods}>
-          {!isLoading && hasSubmitted && confirmationType === 'message' && (
-            <RichText data={confirmationMessage} />
+    <section className="section" id={anchor || undefined}>
+      <div className="mx-auto flex max-w-[48rem] flex-col gap-6">
+        <div>
+          {eyebrow && (
+            <p className="text-brand font-display text-base font-semibold tracking-[0.14em] uppercase">
+              {eyebrow}
+            </p>
           )}
-          {isLoading && !hasSubmitted && <p>Loading, please wait...</p>}
-          {error && <div>{`${error.status || '500'}: ${error.message || ''}`}</div>}
-          {!hasSubmitted && (
-            <form id={formID} onSubmit={handleSubmit(onSubmit)}>
-              <div className="mb-4 last:mb-0">
-                {formFromProps &&
-                  formFromProps.fields &&
-                  formFromProps.fields?.map((field, index) => {
-                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                    const Field: React.FC<any> = fields?.[field.blockType as keyof typeof fields]
-                    if (Field) {
-                      return (
-                        <div className="mb-6 last:mb-0" key={index}>
-                          <Field
-                            form={formFromProps}
-                            {...field}
-                            {...formMethods}
-                            control={control}
-                            errors={errors}
-                            register={register}
-                          />
-                        </div>
-                      )
-                    }
-                    return null
-                  })}
-              </div>
+          <h2 className="heading">{heading}</h2>
+          {description && <p className="text-ink-soft mt-2 max-w-[30em]">{description}</p>}
+        </div>
 
-              <Button form={formID} type="submit" variant="default">
-                {submitButtonLabel}
-              </Button>
-            </form>
-          )}
-        </FormProvider>
+        <div className="border-border bg-background rounded-card border p-6 lg:p-8">
+          <FormProvider {...formMethods}>
+            {!isLoading && hasSubmitted && confirmationType === 'message' && (
+              <RichText data={confirmationMessage} />
+            )}
+            {isLoading && !hasSubmitted && <p>Wysyłanie…</p>}
+            {error && <div>{`${error.status || '500'}: ${error.message || ''}`}</div>}
+            {!hasSubmitted && (
+              <form id={formID} onSubmit={handleSubmit(onSubmit)}>
+                <div className="mb-4 last:mb-0">
+                  {formFromProps &&
+                    formFromProps.fields &&
+                    formFromProps.fields?.map((field, index) => {
+                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                      const Field: React.FC<any> = fields?.[field.blockType as keyof typeof fields]
+                      if (Field) {
+                        return (
+                          <div className="mb-6 last:mb-0" key={index}>
+                            <Field
+                              form={formFromProps}
+                              {...field}
+                              {...formMethods}
+                              control={control}
+                              errors={errors}
+                              register={register}
+                            />
+                          </div>
+                        )
+                      }
+                      return null
+                    })}
+                </div>
+
+                {/* Hidden from real visitors; a filled-in value marks the submission as spam. */}
+                <input
+                  aria-hidden="true"
+                  autoComplete="off"
+                  className="absolute size-px -translate-x-full opacity-0"
+                  tabIndex={-1}
+                  {...register(HONEYPOT_FIELD_NAME as never)}
+                />
+
+                <button className={buttonStyles()} form={formID} type="submit">
+                  {submitButtonLabel}
+                </button>
+              </form>
+            )}
+          </FormProvider>
+        </div>
       </div>
-    </div>
+    </section>
   )
 }

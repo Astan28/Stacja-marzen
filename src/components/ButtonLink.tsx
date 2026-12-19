@@ -4,7 +4,7 @@ import React from 'react'
 
 import { cn } from '@/utilities/ui'
 
-const buttonStyles = cva(
+export const buttonStyles = cva(
   'inline-flex min-h-11 items-center justify-center rounded-full border-2 text-center font-extrabold transition hover:brightness-110',
   {
     variants: {

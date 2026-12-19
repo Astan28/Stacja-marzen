@@ -11,7 +11,6 @@ export const images = {
 } as const
 
 export const comingSoonPages = [
-  { slug: 'rekrutacja', title: 'Rekrutacja' },
   { slug: 'adaptacja', title: 'Adaptacja' },
   { slug: 'cennik', title: 'Cennik' },
   { slug: 'zajecia', title: 'Zajęcia' },
@@ -69,6 +68,23 @@ export const features = [
     description: 'Różnorodne zajęcia także poza godzinami pracy żłobka.',
   },
 ] as const
+
+export const recruitmentForm = {
+  title: 'Formularz rekrutacyjny',
+  heading: 'Zapisz dziecko do żłobka',
+  description:
+    'Wypełnij krótki formularz, a oddzwonimy, żeby umówić się na wizytę. Możesz też zadzwonić od razu.',
+  // Placeholder wording: the client still needs to confirm the exact RODO consent text.
+  consentLabel:
+    'Wyrażam zgodę na przetwarzanie danych osobowych podanych w formularzu w celu rozpatrzenia zgłoszenia rekrutacyjnego (treść zgody do potwierdzenia przez klienta).',
+  confirmationParagraphs: [
+    'Dziękujemy za zgłoszenie!',
+    'Skontaktujemy się wkrótce, aby umówić się na wizytę w żłobku.',
+  ],
+  notificationSubject: 'Nowe zgłoszenie rekrutacyjne – {{childName}}',
+  notificationParagraph:
+    'Nowe zgłoszenie rekrutacyjne: {{parentName}}, tel. {{phone}}, e-mail {{email}}. Dziecko: {{childName}}, data urodzenia: {{childBirthDate}}. Przewidywany termin rozpoczęcia opieki: {{startDate}}.',
+}
 
 // Real Google reviews. The first three are shown on the home page.
 export const reviews = [

@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { resendAdapter } from '@payloadcms/email-resend'
 import { pl } from '@payloadcms/translations/languages/pl'
 import sharp from 'sharp'
 import path from 'path'
@@ -61,6 +62,13 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
+  }),
+  // No RESEND_API_KEY yet: the recruitment form still saves submissions to the
+  // admin panel, it just can't send the notification email until one is set.
+  email: resendAdapter({
+    apiKey: process.env.RESEND_API_KEY || '',
+    defaultFromAddress: process.env.RESEND_FROM_EMAIL || 'formularz@stacjamarzen.com',
+    defaultFromName: 'Stacja Marzeń',
   }),
   collections: [Pages, Reviews, Media, Users],
   cors: [getServerSideURL()].filter(Boolean),

@@ -1,16 +1,14 @@
 import type { Block } from 'payload'
 
-import {
-  FixedToolbarFeature,
-  HeadingFeature,
-  InlineToolbarFeature,
-  lexicalEditor,
-} from '@payloadcms/richtext-lexical'
+import { anchorField } from '../../fields/anchor'
 
 export const FormBlock: Block = {
   slug: 'formBlock',
   interfaceName: 'FormBlock',
   fields: [
+    { name: 'eyebrow', type: 'text', label: 'Napis nad nagłówkiem' },
+    { name: 'heading', type: 'text', label: 'Nagłówek', required: true },
+    { name: 'description', type: 'textarea', label: 'Opis' },
     {
       name: 'form',
       type: 'relationship',
@@ -18,29 +16,7 @@ export const FormBlock: Block = {
       label: 'Formularz',
       required: true,
     },
-    {
-      name: 'enableIntro',
-      type: 'checkbox',
-      label: 'Dodaj tekst wstępny',
-    },
-    {
-      name: 'introContent',
-      type: 'richText',
-      admin: {
-        condition: (_, { enableIntro }) => Boolean(enableIntro),
-      },
-      editor: lexicalEditor({
-        features: ({ rootFeatures }) => {
-          return [
-            ...rootFeatures,
-            HeadingFeature({ enabledHeadingSizes: ['h2', 'h3', 'h4'] }),
-            FixedToolbarFeature(),
-            InlineToolbarFeature(),
-          ]
-        },
-      }),
-      label: 'Tekst wstępny',
-    },
+    anchorField,
   ],
   graphQL: {
     singularName: 'FormBlock',

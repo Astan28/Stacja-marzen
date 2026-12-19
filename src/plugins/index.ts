@@ -7,6 +7,7 @@ import { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
 import { FixedToolbarFeature, HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 
 import { Page } from '@/payload-types'
+import { rejectHoneypotSubmission } from '@/hooks/rejectHoneypotSubmission'
 import { getServerSideURL } from '@/utilities/getURL'
 import { SITE_NAME } from '@/utilities/siteName'
 
@@ -51,6 +52,7 @@ export const plugins: Plugin[] = [
   formBuilderPlugin({
     fields: {
       payment: false,
+      date: true,
     },
     formOverrides: {
       labels: { singular: 'Formularz', plural: 'Formularze' },
@@ -76,6 +78,9 @@ export const plugins: Plugin[] = [
     },
     formSubmissionOverrides: {
       labels: { singular: 'Zgłoszenie', plural: 'Zgłoszenia' },
+      hooks: {
+        beforeChange: [rejectHoneypotSubmission],
+      },
     },
   }),
 ]

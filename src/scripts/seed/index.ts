@@ -13,14 +13,15 @@ import {
   features,
   images,
   type PageSlug,
+  recruitmentForm,
   reviews,
   siteSettings,
 } from './content'
 
-// 'kontakt' and 'opinie' are not in PageSlug: they get real content below instead
-// of a comingSoon placeholder, but their page ids are still referenced elsewhere
-// (the header nav, the home page's reviewsPreview button) like the others.
-type AllPageSlug = PageSlug | 'kontakt' | 'opinie'
+// 'kontakt', 'opinie' and 'rekrutacja' are not in PageSlug: they get real content
+// below instead of a comingSoon placeholder, but their page ids are still referenced
+// elsewhere (the header nav, the home page's hero/ticket buttons) like the others.
+type AllPageSlug = PageSlug | 'kontakt' | 'opinie' | 'rekrutacja'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const imageDir = path.resolve(dirname, '../../../design/img')
@@ -146,6 +147,94 @@ pageIds.opinie =
             blockType: 'reviewsCarousel',
             heading: 'Opinie rodziców',
             ratingSummary: '5,0 / 5 · 10 opinii w Google',
+          },
+        ],
+      },
+      context,
+    })
+  ).id
+
+const richText = (paragraphs: string[]) => ({
+  root: {
+    type: 'root',
+    version: 1,
+    direction: 'ltr' as const,
+    format: '' as const,
+    indent: 0,
+    children: paragraphs.map(paragraph),
+  },
+})
+
+const findFormId = async (title: string): Promise<number | undefined> => {
+  const result = await payload.find({
+    collection: 'forms',
+    where: { title: { equals: title } },
+    limit: 1,
+    depth: 0,
+  })
+
+  return result.docs[0]?.id
+}
+
+const recruitmentFormId =
+  (await findFormId(recruitmentForm.title)) ??
+  (
+    await payload.create({
+      collection: 'forms',
+      data: {
+        title: recruitmentForm.title,
+        submitButtonLabel: 'Wyślij',
+        confirmationType: 'message',
+        confirmationMessage: richText(recruitmentForm.confirmationParagraphs),
+        fields: [
+          { blockType: 'text', name: 'parentName', label: 'Imię i nazwisko zgłaszającego', required: true },
+          { blockType: 'email', name: 'email', label: 'E-mail', required: true, width: 50 },
+          { blockType: 'text', name: 'phone', label: 'Telefon', required: true, width: 50 },
+          { blockType: 'text', name: 'childName', label: 'Imię dziecka', required: true, width: 50 },
+          {
+            blockType: 'date',
+            name: 'childBirthDate',
+            label: 'Data urodzenia dziecka',
+            required: true,
+            width: 50,
+          },
+          {
+            blockType: 'date',
+            name: 'startDate',
+            label: 'Przewidywany termin rozpoczęcia opieki',
+            required: true,
+          },
+          { blockType: 'checkbox', name: 'consent', label: recruitmentForm.consentLabel, required: true },
+        ],
+        emails: [
+          {
+            emailTo: siteSettings.email,
+            emailFrom: 'formularz@stacjamarzen.com',
+            subject: recruitmentForm.notificationSubject,
+            message: richText([recruitmentForm.notificationParagraph]),
+          },
+        ],
+      },
+      context,
+    })
+  ).id
+
+pageIds.rekrutacja =
+  (await findPageId('rekrutacja')) ??
+  (
+    await payload.create({
+      collection: 'pages',
+      data: {
+        title: 'Rekrutacja',
+        slug: 'rekrutacja',
+        generateSlug: false,
+        _status: 'published',
+        layout: [
+          {
+            blockType: 'formBlock',
+            heading: recruitmentForm.heading,
+            description: recruitmentForm.description,
+            form: recruitmentFormId,
           },
         ],
       },

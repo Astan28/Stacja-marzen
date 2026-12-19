@@ -36,12 +36,7 @@ const renderBlock = (block: Block) => {
     case 'comingSoon':
       return <ComingSoonBlock {...block} />
     case 'formBlock':
-      // Not styled yet: the recruitment form is a later stage.
-      return (
-        <div className="section">
-          <FormBlock {...(block as unknown as FormBlockType)} />
-        </div>
-      )
+      return <FormBlock {...(block as unknown as FormBlockType)} />
     default:
       return null
   }

@@ -155,6 +155,55 @@ test.describe('opinie page', () => {
   })
 })
 
+test.describe('rekrutacja page', () => {
+  test('shows the recruitment form and can submit it', async ({ page }) => {
+    await page.goto('/rekrutacja')
+    const main = page.getByRole('main')
+
+    await expect(
+      main.getByRole('heading', { level: 2, name: 'Zapisz dziecko do żłobka', exact: true }),
+    ).toBeVisible()
+
+    await main.getByLabel('Imię i nazwisko zgłaszającego').fill('Jan Kowalski')
+    await main.getByLabel('E-mail').fill('jan@example.com')
+    await main.getByLabel('Telefon').fill('123456789')
+    await main.getByLabel('Imię dziecka').fill('Zosia')
+    await main.getByLabel('Data urodzenia dziecka').fill('2024-05-01')
+    await main.getByLabel('Przewidywany termin rozpoczęcia opieki').fill('2027-09-01')
+    await main.getByLabel(/Wyrażam zgodę/).check()
+
+    await main.getByRole('button', { name: 'Wyślij' }).click()
+
+    await expect(main.getByText('Dziękujemy za zgłoszenie!')).toBeVisible()
+  })
+
+  test('a filled-in honeypot field skips the real submission', async ({ page }) => {
+    await page.goto('/rekrutacja')
+    const main = page.getByRole('main')
+
+    let submissionRequests = 0
+    await page.route('**/api/form-submissions', (route) => {
+      submissionRequests += 1
+      return route.continue()
+    })
+
+    await main.getByLabel('Imię i nazwisko zgłaszającego').fill('Spam Bot')
+    await main.getByLabel('E-mail').fill('bot@example.com')
+    await main.getByLabel('Telefon').fill('000000000')
+    await main.getByLabel('Imię dziecka').fill('Test')
+    await main.getByLabel('Data urodzenia dziecka').fill('2024-05-01')
+    await main.getByLabel('Przewidywany termin rozpoczęcia opieki').fill('2027-09-01')
+    await main.getByLabel(/Wyrażam zgodę/).check()
+    await page.locator('input[name="website"]').fill('http://spam.example')
+
+    await main.getByRole('button', { name: 'Wyślij' }).click()
+
+    // The bot still sees a success screen, but no submission was ever sent.
+    await expect(main.getByText('Dziękujemy za zgłoszenie!')).toBeVisible()
+    expect(submissionRequests).toBe(0)
+  })
+})
+
 test.describe('links', () => {
   for (const path of pageLinks) {
     test(`${path} exists`, async ({ page }) => {
