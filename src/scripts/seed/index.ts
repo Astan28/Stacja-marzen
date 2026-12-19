@@ -17,6 +17,10 @@ import {
   siteSettings,
 } from './content'
 
+// 'kontakt' is not in PageSlug: it gets real content below instead of a comingSoon
+// placeholder, but its page id is still referenced from the header nav like the others.
+type AllPageSlug = PageSlug | 'kontakt'
+
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const imageDir = path.resolve(dirname, '../../../design/img')
 
@@ -91,7 +95,7 @@ for (const [index, review] of reviews.entries()) {
   reviewIds.push(await ensureReview(review, index + 1))
 }
 
-const pageIds = {} as Record<PageSlug, number>
+const pageIds = {} as Record<AllPageSlug, number>
 for (const { slug, title } of comingSoonPages) {
   pageIds[slug] =
     (await findPageId(slug)) ??
@@ -110,7 +114,7 @@ for (const { slug, title } of comingSoonPages) {
     ).id
 }
 
-const toPage = (slug: PageSlug, label: string) => ({
+const toPage = (slug: AllPageSlug, label: string) => ({
   label,
   type: 'reference' as const,
   reference: pageIds[slug],
@@ -206,6 +210,22 @@ if (!(await findPageId('home'))) {
   })
 }
 
+pageIds.kontakt =
+  (await findPageId('kontakt')) ??
+  (
+    await payload.create({
+      collection: 'pages',
+      data: {
+        title: 'Kontakt',
+        slug: 'kontakt',
+        generateSlug: false,
+        _status: 'published',
+        layout: [{ blockType: 'contactInfo', heading: 'Odwiedź nas' }],
+      },
+      context,
+    })
+  ).id
+
 const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
 if (!settings.phone) {
   await payload.updateGlobal({
@@ -217,7 +237,7 @@ if (!settings.phone) {
 
 const header = await payload.findGlobal({ slug: 'header', depth: 0 })
 if (!header.navItems?.length) {
-  const item = (slug: PageSlug, label: string) => ({
+  const item = (slug: AllPageSlug, label: string) => ({
     label,
     link: { type: 'reference' as const, reference: pageIds[slug] },
   })

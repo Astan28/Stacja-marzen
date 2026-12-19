@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { ComingSoon } from '../../blocks/ComingSoon/config'
+import { ContactInfo } from '../../blocks/ContactInfo/config'
 import { Features } from '../../blocks/Features/config'
 import { FormBlock } from '../../blocks/Form/config'
 import { GalleryPreview } from '../../blocks/GalleryPreview/config'
@@ -71,6 +72,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 GalleryPreview,
                 ReviewsPreview,
                 Ticket,
+                ContactInfo,
                 ComingSoon,
                 FormBlock,
               ],

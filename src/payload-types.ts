@@ -161,6 +161,7 @@ export interface Page {
     | GalleryPreviewBlock
     | ReviewsPreviewBlock
     | TicketBlock
+    | ContactInfoBlock
     | ComingSoonBlock
     | FormBlock
   )[];
@@ -433,6 +434,22 @@ export interface TicketBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'ticket';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactInfoBlock".
+ */
+export interface ContactInfoBlock {
+  heading: string;
+  description?: string | null;
+  showMap?: boolean | null;
+  /**
+   * Pozwala linkować do sekcji, np. „o-nas” działa jako /#o-nas.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contactInfo';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -907,6 +924,7 @@ export interface PagesSelect<T extends boolean = true> {
         galleryPreview?: T | GalleryPreviewBlockSelect<T>;
         reviewsPreview?: T | ReviewsPreviewBlockSelect<T>;
         ticket?: T | TicketBlockSelect<T>;
+        contactInfo?: T | ContactInfoBlockSelect<T>;
         comingSoon?: T | ComingSoonBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
       };
@@ -1040,6 +1058,18 @@ export interface TicketBlockSelect<T extends boolean = true> {
         reference?: T;
         url?: T;
       };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactInfoBlock_select".
+ */
+export interface ContactInfoBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  showMap?: T;
   anchor?: T;
   id?: T;
   blockName?: T;

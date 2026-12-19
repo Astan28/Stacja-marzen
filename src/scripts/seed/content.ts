@@ -20,7 +20,6 @@ export const comingSoonPages = [
   { slug: 'zdjecia-placowki', title: 'Zdjęcia placówki' },
   { slug: 'plan-dnia', title: 'Plan dnia' },
   { slug: 'do-pobrania', title: 'Do pobrania' },
-  { slug: 'kontakt', title: 'Kontakt' },
   { slug: 'opinie', title: 'Opinie rodziców' },
 ] as const
 

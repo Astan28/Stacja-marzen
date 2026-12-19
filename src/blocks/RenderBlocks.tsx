@@ -3,6 +3,7 @@ import React from 'react'
 import type { Page } from '@/payload-types'
 
 import { ComingSoonBlock } from '@/blocks/ComingSoon/Component'
+import { ContactInfoBlock } from '@/blocks/ContactInfo/Component'
 import { FeaturesBlock } from '@/blocks/Features/Component'
 import { FormBlock, type FormBlockType } from '@/blocks/Form/Component'
 import { GalleryPreviewBlock } from '@/blocks/GalleryPreview/Component'
@@ -27,6 +28,8 @@ const renderBlock = (block: Block) => {
       return <ReviewsPreviewBlock {...block} />
     case 'ticket':
       return <TicketBlock {...block} />
+    case 'contactInfo':
+      return <ContactInfoBlock {...block} />
     case 'comingSoon':
       return <ComingSoonBlock {...block} />
     case 'formBlock':

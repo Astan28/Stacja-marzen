@@ -112,6 +112,28 @@ test.describe('home page', () => {
   })
 })
 
+test.describe('kontakt page', () => {
+  test('shows contact details and a map', async ({ page }) => {
+    await page.goto('/kontakt')
+    // The footer repeats the same phone/address/email on every page, so every
+    // locator here is scoped to <main> to avoid matching both copies.
+    const main = page.getByRole('main')
+
+    await expect(
+      main.getByRole('heading', { level: 2, name: 'Odwiedź nas', exact: true }),
+    ).toBeVisible()
+    await expect(main.getByRole('link', { name: '735 66 41 41' })).toHaveAttribute(
+      'href',
+      'tel:+48735664141',
+    )
+    await expect(main.getByText('Różana 4/6')).toBeVisible()
+    await expect(
+      main.getByRole('link', { name: 'zlobek.stacjamarzen@gmail.com' }),
+    ).toHaveAttribute('href', 'mailto:zlobek.stacjamarzen@gmail.com')
+    await expect(main.locator('iframe[src*="google.com/maps"]')).toBeVisible()
+  })
+})
+
 test.describe('links', () => {
   for (const path of pageLinks) {
     test(`${path} exists`, async ({ page }) => {
