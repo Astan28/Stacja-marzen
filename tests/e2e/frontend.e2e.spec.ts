@@ -81,7 +81,7 @@ test.describe('home page', () => {
     await toggle.click()
     await link.click()
     await expect(page).toHaveURL('/cennik')
-    await expect(page.getByRole('heading', { level: 1, name: 'Cennik' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 2, name: 'Cennik', exact: true })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Cennik' })).toBeHidden()
   })
 
@@ -151,6 +151,22 @@ test.describe('adaptacja page', () => {
     await expect(wyprawkaLink).toHaveAttribute('href', '/do-pobrania')
 
     await expect(main.getByText('najlepiej zapisz sobie wszelkie pytania', { exact: false })).toBeVisible()
+  })
+})
+
+test.describe('cennik page', () => {
+  test('shows the price list, diets, subsidies and a CTA to rekrutacja', async ({ page }) => {
+    await page.goto('/cennik')
+    const main = page.getByRole('main')
+
+    await expect(main.getByRole('heading', { level: 2, name: 'Cennik', exact: true })).toBeVisible()
+    await expect(main.getByText('Czesne z dofinansowaniem')).toBeVisible()
+    await expect(main.getByText('300 zł/miesięcznie')).toBeVisible()
+    await expect(main.getByText('Podstawowa')).toBeVisible()
+    await expect(main.getByText('Świadczenie „Aktywnie w żłobku” z ZUS')).toBeVisible()
+
+    const cta = main.getByRole('link', { name: 'Zapisz dziecko' })
+    await expect(cta).toHaveAttribute('href', '/rekrutacja')
   })
 })
 

@@ -164,6 +164,7 @@ export interface Page {
     | TicketBlock
     | ContactInfoBlock
     | AdaptationGuideBlock
+    | PricingBlock
     | ComingSoonBlock
     | FormBlock
   )[];
@@ -521,6 +522,54 @@ export interface AdaptationGuideBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'adaptationGuide';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PricingBlock".
+ */
+export interface PricingBlock {
+  heading: string;
+  intro: string;
+  priceItems: {
+    title: string;
+    description?: string | null;
+    price: string;
+    highlighted?: boolean | null;
+    id?: string | null;
+  }[];
+  dietsHeading: string;
+  dietsIntro?: string | null;
+  diets: {
+    name: string;
+    price: string;
+    id?: string | null;
+  }[];
+  subsidiesHeading: string;
+  subsidiesIntro?: string | null;
+  subsidies: {
+    amount: string;
+    label: string;
+    id?: string | null;
+  }[];
+  subsidiesNote?: string | null;
+  footnote?: string | null;
+  cta?: {
+    label?: string | null;
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?: (number | null) | Page;
+    /**
+     * Na przykład /#o-nas albo https://example.com
+     */
+    url?: string | null;
+  };
+  /**
+   * Pozwala linkować do sekcji, np. „o-nas” działa jako /#o-nas.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'pricing';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -999,6 +1048,7 @@ export interface PagesSelect<T extends boolean = true> {
         ticket?: T | TicketBlockSelect<T>;
         contactInfo?: T | ContactInfoBlockSelect<T>;
         adaptationGuide?: T | AdaptationGuideBlockSelect<T>;
+        pricing?: T | PricingBlockSelect<T>;
         comingSoon?: T | ComingSoonBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
       };
@@ -1206,6 +1256,55 @@ export interface AdaptationGuideBlockSelect<T extends boolean = true> {
               url?: T;
             };
         id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PricingBlock_select".
+ */
+export interface PricingBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  priceItems?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        price?: T;
+        highlighted?: T;
+        id?: T;
+      };
+  dietsHeading?: T;
+  dietsIntro?: T;
+  diets?:
+    | T
+    | {
+        name?: T;
+        price?: T;
+        id?: T;
+      };
+  subsidiesHeading?: T;
+  subsidiesIntro?: T;
+  subsidies?:
+    | T
+    | {
+        amount?: T;
+        label?: T;
+        id?: T;
+      };
+  subsidiesNote?: T;
+  footnote?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
       };
   anchor?: T;
   id?: T;

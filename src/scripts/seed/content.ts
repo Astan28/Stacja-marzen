@@ -11,7 +11,6 @@ export const images = {
 } as const
 
 export const comingSoonPages = [
-  { slug: 'cennik', title: 'Cennik' },
   { slug: 'zajecia', title: 'Zajęcia' },
   { slug: 'oferta-dodatkowa', title: 'Oferta dodatkowa' },
   { slug: 'zdjecia', title: 'Z życia żłobka' },
@@ -137,6 +136,66 @@ export const adaptationGuide = {
         'W ferworze emocji podczas adaptacji łatwo zapomnieć o poruszeniu niektórych kwestii, dlatego najlepiej zapisz sobie wszelkie pytania.',
     },
   ] as { title: string; description: string; linkLabel?: string; linkTo?: PageSlug }[],
+}
+
+// Content taken from design/cennik.html. `linkTo`/`ctaLabel` are resolved to a real
+// page reference and link label when seeding, same convention as adaptationGuide's steps.
+export const pricing = {
+  heading: 'Cennik',
+  intro:
+    'Przejrzyste opłaty za pobyt dziecka w żłobku. Rodzice mogą skorzystać z dwóch form dofinansowania, dzięki którym czesne jest znacznie niższe.',
+  priceItems: [
+    {
+      title: 'Czesne miesięczne',
+      description: 'Pełna stawka, bez dofinansowania',
+      price: '2200 zł',
+    },
+    {
+      title: 'Czesne z dofinansowaniem',
+      description: 'Z programem „Aktywnie w żłobku” (ZUS) i dotacją Gminy Wrocław',
+      price: '300 zł/miesięcznie',
+      highlighted: true,
+    },
+    {
+      title: 'Opłata roczna (jednorazowa)',
+      description:
+        'Na poczet kosztów zakupu pomocy dydaktycznych oraz artykułów edukacyjno-plastycznych na cały rok szkolny',
+      price: '600 zł',
+    },
+    {
+      title: 'Godziny adaptacyjne',
+      description: 'Dodatkowy czas na oswojenie się dziecka z żłobkiem przed zapisem',
+      price: '30 zł/h',
+    },
+    {
+      title: 'Spóźniony odbiór dziecka',
+      description: 'Za każdą rozpoczętą godzinę po godzinach pracy placówki',
+      price: '50 zł/h',
+    },
+  ],
+  dietsHeading: 'Wyżywienie',
+  dietsIntro:
+    'Wyżywienie dzienne obejmuje śniadanie, zupę, drugie danie i podwieczorek. Ceny według cennika dostawcy cateringu.',
+  diets: [
+    { name: 'Podstawowa', price: '21,5' },
+    { name: 'Bezmleczna', price: '23,5' },
+    { name: 'Wegetariańska', price: '23,5' },
+    { name: 'Bezjajeczna', price: '23,5' },
+    { name: 'Bezglutenowa', price: '24,5' },
+  ],
+  subsidiesHeading: 'Dofinansowania',
+  subsidiesIntro:
+    'Rodzice mogą skorzystać z dwóch form dofinansowania opłaty za pobyt dziecka w żłobku:',
+  subsidies: [
+    { amount: '1500 zł/mies.', label: 'Świadczenie „Aktywnie w żłobku” z ZUS' },
+    { amount: '400 zł/mies.', label: 'Dofinansowanie z Gminy Wrocław' },
+  ],
+  subsidiesNote:
+    'Dotacja z Gminy Wrocław dotyczy sprawowania opieki nad dziećmi w żłobku Stacja Marzeń, ul. Różana 4/6, Wrocław.',
+  footnote:
+    'Nadzór nad placówkami opieki nad dziećmi do lat 3 sprawuje Wydział Zdrowia i Spraw Społecznych Urzędu Miejskiego Wrocławia, tel. 71 777 77 60, e-mail: wzd@um.wroc.pl.',
+  ctaLabel: 'Zapisz dziecko',
+  linkTo: 'rekrutacja' as const,
 }
 
 export const recruitmentForm = {

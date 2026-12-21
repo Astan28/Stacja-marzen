@@ -14,15 +14,17 @@ import {
   features,
   images,
   type PageSlug,
+  pricing,
   recruitmentForm,
   reviews,
   siteSettings,
 } from './content'
 
-// 'kontakt', 'opinie', 'rekrutacja' and 'adaptacja' are not in PageSlug: they get real
-// content below instead of a comingSoon placeholder, but their page ids are still
-// referenced elsewhere (the header nav, the home page's hero/ticket buttons) like the others.
-type AllPageSlug = PageSlug | 'kontakt' | 'opinie' | 'rekrutacja' | 'adaptacja'
+// 'kontakt', 'opinie', 'rekrutacja', 'adaptacja' and 'cennik' are not in PageSlug: they
+// get real content below instead of a comingSoon placeholder, but their page ids are
+// still referenced elsewhere (the header nav, the home page's hero/ticket buttons) like
+// the others.
+type AllPageSlug = PageSlug | 'kontakt' | 'opinie' | 'rekrutacja' | 'adaptacja' | 'cennik'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const imageDir = path.resolve(dirname, '../../../design/img')
@@ -270,6 +272,36 @@ pageIds.adaptacja =
                   }
                 : {}),
             })),
+          },
+        ],
+      },
+      context,
+    })
+  ).id
+
+const { linkTo: cennikLinkTo, ctaLabel: cennikCtaLabel, ...pricingFields } = pricing
+
+pageIds.cennik =
+  (await findPageId('cennik')) ??
+  (
+    await payload.create({
+      collection: 'pages',
+      data: {
+        title: 'Cennik',
+        slug: 'cennik',
+        generateSlug: false,
+        _status: 'published',
+        layout: [
+          {
+            blockType: 'pricing',
+            ...pricingFields,
+            cta: cennikLinkTo
+              ? {
+                  label: cennikCtaLabel,
+                  type: 'reference' as const,
+                  reference: pageIds[cennikLinkTo],
+                }
+              : undefined,
           },
         ],
       },
