@@ -25,6 +25,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@neon/config": "^1.18.1",
+    "@neon/env": "^2.1.30",
     "@payloadcms/admin-bar": "3.93.0",
     "@payloadcms/db-postgres": "3.93.0",
     "@payloadcms/email-resend": "3.93.0",
