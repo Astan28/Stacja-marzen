@@ -11,11 +11,9 @@ export const images = {
 } as const
 
 export const comingSoonPages = [
-  { slug: 'zajecia', title: 'Zajęcia' },
   { slug: 'oferta-dodatkowa', title: 'Oferta dodatkowa' },
   { slug: 'zdjecia', title: 'Z życia żłobka' },
   { slug: 'zdjecia-placowki', title: 'Zdjęcia placówki' },
-  { slug: 'plan-dnia', title: 'Plan dnia' },
   { slug: 'do-pobrania', title: 'Do pobrania' },
 ] as const
 
@@ -196,6 +194,88 @@ export const pricing = {
     'Nadzór nad placówkami opieki nad dziećmi do lat 3 sprawuje Wydział Zdrowia i Spraw Społecznych Urzędu Miejskiego Wrocławia, tel. 71 777 77 60, e-mail: wzd@um.wroc.pl.',
   ctaLabel: 'Zapisz dziecko',
   linkTo: 'rekrutacja' as const,
+}
+
+// Content taken from design/zajecia.html.
+export const activities = {
+  heading: 'Zajęcia',
+  intro:
+    'Codzienne zajęcia edukacyjne uzupełniamy o zajęcia dodatkowe, które wspierają rozwój dziecka na wielu płaszczyznach — od mowy i ruchu, po kontakt ze zwierzętami.',
+  introNote:
+    'Treść do potwierdzenia przez klienta — terminy, częstotliwość zajęć i nazwiska prowadzących nie są jeszcze podane na obecnej stronie.',
+  items: [
+    {
+      title: 'Teatrzyk',
+      text: 'Wprowadzenie dzieci w świat sztuki poprzez zabawy „na niby” przynosi im wiele korzyści — rozwija wyobraźnię, usprawnia mowę, uczy obserwacji i daje upust emocjom, a także pomaga odróżniać dobro od zła.',
+    },
+    {
+      title: 'Alpakoterapia',
+      text: 'Celem zajęć jest poprawa funkcjonowania dziecka w sferze społecznej, emocjonalnej, poznawczej i fizycznej. Dzieci, pod czujnym okiem terapeuty, karmią, przytulają i głaskają alpaki. Kontakt ze zwierzętami buduje pewność siebie i pomaga otworzyć się nieśmiałym dzieciom.',
+    },
+    {
+      title: 'Dogoterapia',
+      text: 'Zajęcia prowadzone są przez wykwalifikowanych instruktorów dogoterapii z udziałem odpowiednio przeszkolonych psów. Obecność psa poprawia nastrój, oswaja z dotykiem, daje poczucie bezpieczeństwa, wspiera słuch, wzrok i koncentrację, a także pomaga przełamać lęk przed psami.',
+    },
+    {
+      title: 'Zajęcia logopedyczne',
+      text: 'Terapia logopedyczna to zajęcia, które mają na celu skorygowanie nieprawidłowości w porozumiewaniu się. Obejmują ćwiczenia artykulacyjne i oddechowe oraz zabawy i ćwiczenia stymulujące rozwój mowy.',
+    },
+    {
+      title: 'Zajęcia muzyczne',
+      text: 'Zajęcia muzyczne wspierają rozwój słuchu, koordynacji ruchowej i poczucia rytmu, a także pobudzają wyobraźnię i kreatywność. Śpiew, zabawy rytmiczne i gra na prostych instrumentach pomagają w rozwoju mowy, koncentracji i współpracy z rówieśnikami.',
+    },
+    {
+      title: 'Zajęcia muzyczno-taneczne',
+      text: 'Zabawy muzyczno-taneczne wspierają rozwój na każdym etapie, budując sprawność ruchową, koordynację i orientację przestrzenną. Taniec rozwija też kreatywność, ekspresję i pewność siebie, a także niweluje skutki fizycznego zmęczenia, zmniejszając stres i napięcie.',
+    },
+    {
+      title: 'Zajęcia sensoryczne',
+      text: 'Zabawy sensoryczne bywają niecodzienne, ale dają dzieciom unikalne doświadczenia, których nie dają gotowe zabawki. Stymulują rozwój zmysłów, wpływają na umiejętności motoryczne oraz zdolności poznawcze, takie jak uwaga, pamięć i myślenie.',
+    },
+    {
+      title: 'Język angielski',
+      text: 'Nauka mówienia w języku angielskim ma bardzo dobry wpływ na pracę mózgu naszego dziecka, wspiera pamięć słownictwa i wyobraźnię, a także jest inwestycją w przyszłość malucha.',
+    },
+  ],
+}
+
+// Content taken from design/plan-dnia.html.
+export const dailySchedule = {
+  heading: 'Plan dnia',
+  intro:
+    'Każdy dzień w żłobku ma swój stały rytm, dający dzieciom poczucie bezpieczeństwa, z czasem na zabawę, naukę, posiłki i odpoczynek.',
+  introNote:
+    'Treść do potwierdzenia przez klienta — opisy zajęć są roboczym przybliżeniem obecnej strony, nie dosłownym cytatem.',
+  schedule: [
+    {
+      time: '7:00 – 8:20',
+      text: 'Przyjście dzieci do żłobka, powitania, swobodna zabawa w kącikach tematycznych.',
+    },
+    { time: '8:20 – 8:30', text: 'Czynności higieniczne, przygotowanie do śniadania.' },
+    { time: '8:30 – 8:50', text: 'Śniadanie.' },
+    {
+      time: '8:50 – 9:00',
+      text: 'Czynności higieniczne, zaspokajanie indywidualnych potrzeb dzieci.',
+    },
+    {
+      time: '9:00 – 10:45',
+      text: 'Powitalne koło, zajęcia edukacyjne rozwijające różne sfery (ruchową, muzyczną, sensoryczną, językową, poznawczą), zajęcia dodatkowe wg harmonogramu miesięcznego, pobyt na świeżym powietrzu w zależności od warunków atmosferycznych.',
+    },
+    { time: '10:45 – 11:00', text: 'Przygotowanie do obiadu, czynności higieniczne.' },
+    { time: '11:00 – 11:30', text: 'Obiad.' },
+    {
+      time: '11:30 – 13:50',
+      text: 'Odpoczynek dostosowany do wieku i potrzeb dzieci: drzemka, czas wyciszenia lub indywidualny odpoczynek.',
+    },
+    { time: '13:50 – 14:05', text: 'Czynności higieniczne, przygotowanie do drugiego dania.' },
+    { time: '14:10 – 14:30', text: 'Drugie danie, podwieczorek.' },
+    { time: '14:30 – 15:30', text: 'Zajęcia edukacyjne rozwijające różne sfery rozwoju dziecka.' },
+    { time: '15:30 – 15:45', text: 'Podwieczorek, czynności higieniczne.' },
+    {
+      time: '15:45 – 17:00',
+      text: 'Swobodna zabawa w sali, zakończenie dnia, pożegnania i indywidualny odbiór dzieci przez rodziców.',
+    },
+  ],
 }
 
 export const recruitmentForm = {

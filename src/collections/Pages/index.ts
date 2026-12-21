@@ -2,8 +2,10 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
+import { Activities } from '../../blocks/Activities/config'
 import { AdaptationGuide } from '../../blocks/AdaptationGuide/config'
 import { ComingSoon } from '../../blocks/ComingSoon/config'
+import { DailySchedule } from '../../blocks/DailySchedule/config'
 import { ContactInfo } from '../../blocks/ContactInfo/config'
 import { Features } from '../../blocks/Features/config'
 import { FormBlock } from '../../blocks/Form/config'
@@ -79,6 +81,8 @@ export const Pages: CollectionConfig<'pages'> = {
                 ContactInfo,
                 AdaptationGuide,
                 Pricing,
+                DailySchedule,
+                Activities,
                 ComingSoon,
                 FormBlock,
               ],

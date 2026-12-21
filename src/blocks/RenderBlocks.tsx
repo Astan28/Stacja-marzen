@@ -2,9 +2,11 @@ import React from 'react'
 
 import type { Page } from '@/payload-types'
 
+import { ActivitiesBlock } from '@/blocks/Activities/Component'
 import { AdaptationGuideBlock } from '@/blocks/AdaptationGuide/Component'
 import { ComingSoonBlock } from '@/blocks/ComingSoon/Component'
 import { ContactInfoBlock } from '@/blocks/ContactInfo/Component'
+import { DailyScheduleBlock } from '@/blocks/DailySchedule/Component'
 import { FeaturesBlock } from '@/blocks/Features/Component'
 import { FormBlock, type FormBlockType } from '@/blocks/Form/Component'
 import { GalleryPreviewBlock } from '@/blocks/GalleryPreview/Component'
@@ -39,6 +41,10 @@ const renderBlock = (block: Block) => {
       return <AdaptationGuideBlock {...block} />
     case 'pricing':
       return <PricingBlock {...block} />
+    case 'dailySchedule':
+      return <DailyScheduleBlock {...block} />
+    case 'activities':
+      return <ActivitiesBlock {...block} />
     case 'comingSoon':
       return <ComingSoonBlock {...block} />
     case 'formBlock':

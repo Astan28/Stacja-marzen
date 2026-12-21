@@ -9,8 +9,10 @@ import { fileURLToPath } from 'url'
 import config from '../../payload.config'
 import {
   aboutParagraphs,
+  activities,
   adaptationGuide,
   comingSoonPages,
+  dailySchedule,
   features,
   images,
   type PageSlug,
@@ -20,11 +22,19 @@ import {
   siteSettings,
 } from './content'
 
-// 'kontakt', 'opinie', 'rekrutacja', 'adaptacja' and 'cennik' are not in PageSlug: they
-// get real content below instead of a comingSoon placeholder, but their page ids are
-// still referenced elsewhere (the header nav, the home page's hero/ticket buttons) like
-// the others.
-type AllPageSlug = PageSlug | 'kontakt' | 'opinie' | 'rekrutacja' | 'adaptacja' | 'cennik'
+// 'kontakt', 'opinie', 'rekrutacja', 'adaptacja', 'cennik', 'zajecia' and 'plan-dnia'
+// are not in PageSlug: they get real content below instead of a comingSoon placeholder,
+// but their page ids are still referenced elsewhere (the header nav, the home page's
+// hero/ticket buttons) like the others.
+type AllPageSlug =
+  | PageSlug
+  | 'kontakt'
+  | 'opinie'
+  | 'rekrutacja'
+  | 'adaptacja'
+  | 'cennik'
+  | 'zajecia'
+  | 'plan-dnia'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const imageDir = path.resolve(dirname, '../../../design/img')
@@ -304,6 +314,38 @@ pageIds.cennik =
               : undefined,
           },
         ],
+      },
+      context,
+    })
+  ).id
+
+pageIds.zajecia =
+  (await findPageId('zajecia')) ??
+  (
+    await payload.create({
+      collection: 'pages',
+      data: {
+        title: 'Zajęcia',
+        slug: 'zajecia',
+        generateSlug: false,
+        _status: 'published',
+        layout: [{ blockType: 'activities', ...activities }],
+      },
+      context,
+    })
+  ).id
+
+pageIds['plan-dnia'] =
+  (await findPageId('plan-dnia')) ??
+  (
+    await payload.create({
+      collection: 'pages',
+      data: {
+        title: 'Plan dnia',
+        slug: 'plan-dnia',
+        generateSlug: false,
+        _status: 'published',
+        layout: [{ blockType: 'dailySchedule', ...dailySchedule }],
       },
       context,
     })

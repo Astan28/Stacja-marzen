@@ -165,6 +165,8 @@ export interface Page {
     | ContactInfoBlock
     | AdaptationGuideBlock
     | PricingBlock
+    | DailyScheduleBlock
+    | ActivitiesBlock
     | ComingSoonBlock
     | FormBlock
   )[];
@@ -570,6 +572,48 @@ export interface PricingBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'pricing';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DailyScheduleBlock".
+ */
+export interface DailyScheduleBlock {
+  heading: string;
+  intro: string;
+  introNote?: string | null;
+  schedule: {
+    time: string;
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * Pozwala linkować do sekcji, np. „o-nas” działa jako /#o-nas.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dailySchedule';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ActivitiesBlock".
+ */
+export interface ActivitiesBlock {
+  heading: string;
+  intro: string;
+  introNote?: string | null;
+  items: {
+    title: string;
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * Pozwala linkować do sekcji, np. „o-nas” działa jako /#o-nas.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'activities';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1049,6 +1093,8 @@ export interface PagesSelect<T extends boolean = true> {
         contactInfo?: T | ContactInfoBlockSelect<T>;
         adaptationGuide?: T | AdaptationGuideBlockSelect<T>;
         pricing?: T | PricingBlockSelect<T>;
+        dailySchedule?: T | DailyScheduleBlockSelect<T>;
+        activities?: T | ActivitiesBlockSelect<T>;
         comingSoon?: T | ComingSoonBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
       };
@@ -1305,6 +1351,44 @@ export interface PricingBlockSelect<T extends boolean = true> {
         newTab?: T;
         reference?: T;
         url?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DailyScheduleBlock_select".
+ */
+export interface DailyScheduleBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  introNote?: T;
+  schedule?:
+    | T
+    | {
+        time?: T;
+        text?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ActivitiesBlock_select".
+ */
+export interface ActivitiesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  introNote?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
       };
   anchor?: T;
   id?: T;

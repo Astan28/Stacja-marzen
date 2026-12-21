@@ -170,6 +170,30 @@ test.describe('cennik page', () => {
   })
 })
 
+test.describe('zajecia page', () => {
+  test('shows the list of activities', async ({ page }) => {
+    await page.goto('/zajecia')
+    const main = page.getByRole('main')
+
+    await expect(main.getByRole('heading', { level: 2, name: 'Zajęcia', exact: true })).toBeVisible()
+    await expect(main.getByRole('heading', { name: 'Alpakoterapia', exact: true })).toBeVisible()
+    await expect(main.getByText('Terapia logopedyczna', { exact: false })).toBeVisible()
+  })
+})
+
+test.describe('plan-dnia page', () => {
+  test('shows the daily schedule', async ({ page }) => {
+    await page.goto('/plan-dnia')
+    const main = page.getByRole('main')
+
+    await expect(
+      main.getByRole('heading', { level: 2, name: 'Plan dnia', exact: true }),
+    ).toBeVisible()
+    await expect(main.getByText('7:00 – 8:20', { exact: true })).toBeVisible()
+    await expect(main.getByText('Śniadanie.', { exact: true })).toBeVisible()
+  })
+})
+
 test.describe('opinie page', () => {
   test('shows a review and lets you page through them', async ({ page }) => {
     await page.goto('/opinie')
