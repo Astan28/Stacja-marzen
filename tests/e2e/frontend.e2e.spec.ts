@@ -194,6 +194,25 @@ test.describe('plan-dnia page', () => {
   })
 })
 
+test.describe('oferta-dodatkowa page', () => {
+  test('shows the birthday package, booking steps and a contact CTA', async ({ page }) => {
+    await page.goto('/oferta-dodatkowa')
+    const main = page.getByRole('main')
+
+    await expect(
+      main.getByRole('heading', { level: 2, name: 'Oferta dodatkowa', exact: true }),
+    ).toBeVisible()
+    await expect(main.getByText('Urodziny w Stacji Marzeń', { exact: true })).toBeVisible()
+    await expect(main.getByText('Tymczasowe tatuaże', { exact: true })).toBeVisible()
+    await expect(
+      main.getByText('Baw się na najlepszej imprezie urodzinowej w okolicy!', { exact: true }),
+    ).toBeVisible()
+
+    const cta = main.getByRole('link', { name: 'Skontaktuj się, aby zarezerwować' })
+    await expect(cta).toHaveAttribute('href', '/#kontakt')
+  })
+})
+
 test.describe('opinie page', () => {
   test('shows a review and lets you page through them', async ({ page }) => {
     await page.goto('/opinie')

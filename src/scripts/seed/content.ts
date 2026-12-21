@@ -11,7 +11,6 @@ export const images = {
 } as const
 
 export const comingSoonPages = [
-  { slug: 'oferta-dodatkowa', title: 'Oferta dodatkowa' },
   { slug: 'zdjecia', title: 'Z życia żłobka' },
   { slug: 'zdjecia-placowki', title: 'Zdjęcia placówki' },
   { slug: 'do-pobrania', title: 'Do pobrania' },
@@ -237,6 +236,41 @@ export const activities = {
       text: 'Nauka mówienia w języku angielskim ma bardzo dobry wpływ na pracę mózgu naszego dziecka, wspiera pamięć słownictwa i wyobraźnię, a także jest inwestycją w przyszłość malucha.',
     },
   ],
+}
+
+// Content taken from design/oferta-dodatkowa.html. The CTA keeps the mockup's target:
+// the footer's #kontakt anchor on the home page, not the separate Kontakt page.
+export const birthdayOffer = {
+  heading: 'Oferta dodatkowa',
+  tagline: 'Urodziny w Stacji Marzeń',
+  intro:
+    'Urodziny dziecka to dzień niezwykły zarówno dla solenizanta, jak i dla jego rodziców. W Stacji Marzeń sprawimy, że będzie to niezapomniany czas pełen uśmiechu i radości. Gwarantujemy świetną zabawę!',
+  introExtra:
+    'Imprezy urodzinowe organizujemy dla dzieci uczęszczających do Stacji Marzeń, w trakcie dnia żłobkowego. Ten sam pakiet można też zamówić na pożegnalne zakończenie żłobka.',
+  introNote:
+    'Treść do potwierdzenia przez klienta — cena pakietu nie jest jeszcze podana na obecnej stronie.',
+  includesHeading: 'Pakiet urodzinowy obejmuje',
+  includes: [
+    'Impreza dla dzieci z grupy solenizanta',
+    '2 godziny tematycznych zajęć: ruchowych, manualnych i edukacyjnych',
+    'Tematyczny wystrój sali, stołu oraz balony',
+    'Poczęstunek: woda, sok, owoce, suche przekąski',
+    'Tymczasowe tatuaże',
+    'Fotorelacja i filmik z imprezy',
+    'Fotobudka (2 pamiątkowe zdjęcia na papierze fotograficznym)',
+    'Balon helowy dla solenizanta',
+    'Kartka urodzinowa handmade',
+    'Dyplom pamiątkowy',
+  ],
+  stepsHeading: 'Jak zarezerwować urodziny?',
+  steps: [
+    'Wybierz swój pakiet urodzinowy z dostępnych na naszej stronie.',
+    'Skontaktuj się z nami w celu rezerwacji urodzin.',
+    'Zapoznaj się z zasadami organizacji imprezy urodzinowej.',
+    'Baw się na najlepszej imprezie urodzinowej w okolicy!',
+  ],
+  ctaLabel: 'Skontaktuj się, aby zarezerwować',
+  ctaUrl: '/#kontakt',
 }
 
 // Content taken from design/plan-dnia.html.

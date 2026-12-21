@@ -167,6 +167,7 @@ export interface Page {
     | PricingBlock
     | DailyScheduleBlock
     | ActivitiesBlock
+    | BirthdayOfferBlock
     | ComingSoonBlock
     | FormBlock
   )[];
@@ -614,6 +615,44 @@ export interface ActivitiesBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'activities';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BirthdayOfferBlock".
+ */
+export interface BirthdayOfferBlock {
+  heading: string;
+  tagline: string;
+  intro: string;
+  introExtra?: string | null;
+  introNote?: string | null;
+  includesHeading: string;
+  includes: {
+    text: string;
+    id?: string | null;
+  }[];
+  stepsHeading: string;
+  steps: {
+    text: string;
+    id?: string | null;
+  }[];
+  cta?: {
+    label?: string | null;
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?: (number | null) | Page;
+    /**
+     * Na przykład /#o-nas albo https://example.com
+     */
+    url?: string | null;
+  };
+  /**
+   * Pozwala linkować do sekcji, np. „o-nas” działa jako /#o-nas.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'birthdayOffer';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1095,6 +1134,7 @@ export interface PagesSelect<T extends boolean = true> {
         pricing?: T | PricingBlockSelect<T>;
         dailySchedule?: T | DailyScheduleBlockSelect<T>;
         activities?: T | ActivitiesBlockSelect<T>;
+        birthdayOffer?: T | BirthdayOfferBlockSelect<T>;
         comingSoon?: T | ComingSoonBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
       };
@@ -1389,6 +1429,43 @@ export interface ActivitiesBlockSelect<T extends boolean = true> {
         title?: T;
         text?: T;
         id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BirthdayOfferBlock_select".
+ */
+export interface BirthdayOfferBlockSelect<T extends boolean = true> {
+  heading?: T;
+  tagline?: T;
+  intro?: T;
+  introExtra?: T;
+  introNote?: T;
+  includesHeading?: T;
+  includes?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  stepsHeading?: T;
+  steps?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
       };
   anchor?: T;
   id?: T;

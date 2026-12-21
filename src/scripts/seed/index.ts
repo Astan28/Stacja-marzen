@@ -11,6 +11,7 @@ import {
   aboutParagraphs,
   activities,
   adaptationGuide,
+  birthdayOffer,
   comingSoonPages,
   dailySchedule,
   features,
@@ -22,10 +23,9 @@ import {
   siteSettings,
 } from './content'
 
-// 'kontakt', 'opinie', 'rekrutacja', 'adaptacja', 'cennik', 'zajecia' and 'plan-dnia'
-// are not in PageSlug: they get real content below instead of a comingSoon placeholder,
-// but their page ids are still referenced elsewhere (the header nav, the home page's
-// hero/ticket buttons) like the others.
+// The slugs listed below 'PageSlug' are not in it: they get real content here instead of
+// a comingSoon placeholder, but their page ids are still referenced elsewhere (the header
+// nav, the home page's hero/ticket buttons) like the others.
 type AllPageSlug =
   | PageSlug
   | 'kontakt'
@@ -35,6 +35,7 @@ type AllPageSlug =
   | 'cennik'
   | 'zajecia'
   | 'plan-dnia'
+  | 'oferta-dodatkowa'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const imageDir = path.resolve(dirname, '../../../design/img')
@@ -346,6 +347,32 @@ pageIds['plan-dnia'] =
         generateSlug: false,
         _status: 'published',
         layout: [{ blockType: 'dailySchedule', ...dailySchedule }],
+      },
+      context,
+    })
+  ).id
+
+const { ctaLabel: birthdayCtaLabel, ctaUrl, ...birthdayFields } = birthdayOffer
+
+pageIds['oferta-dodatkowa'] =
+  (await findPageId('oferta-dodatkowa')) ??
+  (
+    await payload.create({
+      collection: 'pages',
+      data: {
+        title: 'Oferta dodatkowa',
+        slug: 'oferta-dodatkowa',
+        generateSlug: false,
+        _status: 'published',
+        layout: [
+          {
+            blockType: 'birthdayOffer',
+            ...birthdayFields,
+            includes: birthdayOffer.includes.map((text) => ({ text })),
+            steps: birthdayOffer.steps.map((text) => ({ text })),
+            cta: { label: birthdayCtaLabel, type: 'custom' as const, url: ctaUrl },
+          },
+        ],
       },
       context,
     })

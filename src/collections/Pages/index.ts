@@ -4,6 +4,7 @@ import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { Activities } from '../../blocks/Activities/config'
 import { AdaptationGuide } from '../../blocks/AdaptationGuide/config'
+import { BirthdayOffer } from '../../blocks/BirthdayOffer/config'
 import { ComingSoon } from '../../blocks/ComingSoon/config'
 import { DailySchedule } from '../../blocks/DailySchedule/config'
 import { ContactInfo } from '../../blocks/ContactInfo/config'
@@ -83,6 +84,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 Pricing,
                 DailySchedule,
                 Activities,
+                BirthdayOffer,
                 ComingSoon,
                 FormBlock,
               ],

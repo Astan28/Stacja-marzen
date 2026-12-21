@@ -4,6 +4,7 @@ import type { Page } from '@/payload-types'
 
 import { ActivitiesBlock } from '@/blocks/Activities/Component'
 import { AdaptationGuideBlock } from '@/blocks/AdaptationGuide/Component'
+import { BirthdayOfferBlock } from '@/blocks/BirthdayOffer/Component'
 import { ComingSoonBlock } from '@/blocks/ComingSoon/Component'
 import { ContactInfoBlock } from '@/blocks/ContactInfo/Component'
 import { DailyScheduleBlock } from '@/blocks/DailySchedule/Component'
@@ -45,6 +46,8 @@ const renderBlock = (block: Block) => {
       return <DailyScheduleBlock {...block} />
     case 'activities':
       return <ActivitiesBlock {...block} />
+    case 'birthdayOffer':
+      return <BirthdayOfferBlock {...block} />
     case 'comingSoon':
       return <ComingSoonBlock {...block} />
     case 'formBlock':
