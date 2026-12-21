@@ -134,6 +134,26 @@ test.describe('kontakt page', () => {
   })
 })
 
+test.describe('adaptacja page', () => {
+  test('shows the adaptation guide and links to do-pobrania', async ({ page }) => {
+    await page.goto('/adaptacja')
+    const main = page.getByRole('main')
+
+    await expect(
+      main.getByRole('heading', { level: 2, name: 'Adaptacja', exact: true }),
+    ).toBeVisible()
+    await expect(
+      main.getByText('Przede wszystkim pozytywne nastawienie', { exact: false }),
+    ).toBeVisible()
+    await expect(main.getByText('Pierwszy dzień', { exact: true })).toBeVisible()
+
+    const wyprawkaLink = main.getByRole('link', { name: 'Wyprawka znajduje się tutaj.' })
+    await expect(wyprawkaLink).toHaveAttribute('href', '/do-pobrania')
+
+    await expect(main.getByText('najlepiej zapisz sobie wszelkie pytania', { exact: false })).toBeVisible()
+  })
+})
+
 test.describe('opinie page', () => {
   test('shows a review and lets you page through them', async ({ page }) => {
     await page.goto('/opinie')

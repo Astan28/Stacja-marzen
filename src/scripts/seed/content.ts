@@ -11,7 +11,6 @@ export const images = {
 } as const
 
 export const comingSoonPages = [
-  { slug: 'adaptacja', title: 'Adaptacja' },
   { slug: 'cennik', title: 'Cennik' },
   { slug: 'zajecia', title: 'Zajęcia' },
   { slug: 'oferta-dodatkowa', title: 'Oferta dodatkowa' },
@@ -68,6 +67,77 @@ export const features = [
     description: 'Różnorodne zajęcia także poza godzinami pracy żłobka.',
   },
 ] as const
+
+// Content taken from design/adaptacja.html. `linkTo` on a step is a page slug from
+// comingSoonPages/AllPageSlug, resolved to a real page reference when seeding.
+export const adaptationGuide = {
+  heading: 'Adaptacja',
+  intro:
+    'Drogi Rodzicu, wiemy że bardzo troszczysz się o swoje dziecko i chcesz, aby adaptacja przebiegła jak najbardziej łagodnie i sprawnie. Przygotowałyśmy dla Ciebie mały przewodnik po procesie adaptacji.',
+  introNote:
+    'Treść do potwierdzenia przez klienta — zdjęcia z obecnej strony jeszcze nie zostały dobrane do tej wersji.',
+  sections: [
+    {
+      heading: 'Czym jest adaptacja?',
+      body: 'Adaptacja to proces wzajemnego poznawania się dziecka, rodziców oraz opiekunów, nawiązywania relacji i budowania zaufania.',
+    },
+    {
+      heading: 'Ile trwa i od czego zależy?',
+      body: [
+        'Nie ma złotej reguły określającej czas i formę idealnej, łagodnej adaptacji. Dla jednych dzieci jest krótka, dla innych dłuższa — czas nie ma tu zasadniczego znaczenia.',
+        'Warto zaplanować start adaptacji tak, aby nie pokrywał się z powrotem rodzica do pracy — pomoże to uniknąć natłoku nowości w życiu malucha.',
+        'Na początku dziecko może częściej chorować, ponieważ proces nabywania odporności zachodzi długofalowo.',
+        'Przebieg adaptacji zależy przede wszystkim od charakterów wszystkich zaangażowanych osób, dlatego dostosowujemy ją do aktualnych potrzeb dziecka.',
+      ].join('\n'),
+    },
+  ],
+  tipsHeading: 'Rady na czas adaptacji',
+  tips: [
+    'Przede wszystkim pozytywne nastawienie 🙂 — dzieci wyczuwają nastroje dorosłych. Wytłumacz dziecku, że idzie do żłobka, aby poznać inne dzieci i ciocie.',
+    'Przy pożegnaniu uśmiechnij się szczerze i nie przedłużaj rozstania. Wprowadźcie swój rytuał pożegnania, np. „przytulas, buziak w czoło, kocham Cię” albo narysowanie serduszka na dłoni.',
+    'Dziecko, które już chodzi, powinno wejść do sali o własnych siłach, a nie być wnoszone na rękach — rozstanie będzie wtedy łagodniejsze.',
+    'Unikaj zwrotów typu „zaraz wrócę” czy „zostajesz tylko na chwilę”. Zamiast tego używaj konkretnych ram czasowych, np. „przyjdę po zupie”, „odbiorę Cię po drzemce”.',
+    'Start w żłobku to nie najlepszy moment na inne duże zmiany. Jeśli dziecko jest karmione piersią lub korzysta ze smoczka, poczekaj z odstawieniem do czasu zakończenia adaptacji, aby nie narażać malucha na niepotrzebne przeżycia.',
+  ],
+  scheduleHeading: 'Jak wygląda adaptacja u nas?',
+  scheduleDays: [
+    { label: 'Pierwszy dzień', text: 'Dziecko zostaje na sali około 30 minut wraz z rodzicem.' },
+    {
+      label: 'Drugi dzień',
+      text: 'W zależności od tego, jak przebiegał pierwszy dzień oraz wejście na salę, dziecko zostaje na około 60 minut.',
+    },
+    {
+      label: 'Trzeci dzień',
+      text: 'Dziecko zostaje na około 2 godziny, aby mieć czas na poznawanie przestrzeni oraz rówieśników.',
+    },
+    {
+      label: 'Kolejne dni',
+      text: 'Wydłużanie czasu dostosowane jest indywidualnie, w zależności od gotowości dziecka — dziecko zostaje na zupę, drzemkę, śniadanie i drugie danie, aby poznać rytm dnia, rówieśników i ciocie.',
+    },
+  ],
+  scheduleNote:
+    'Drogi Rodzicu, pamiętaj, że proces adaptacji w każdym przypadku jest inny i dostosowywany do gotowości i potrzeb dziecka.',
+  stepsHeading: '3 kroki poprzedzające adaptację',
+  steps: [
+    {
+      title: 'Wyprawka',
+      description: 'Przygotuj wyprawkę dla swojego dziecka.',
+      linkLabel: 'Wyprawka znajduje się tutaj.',
+      linkTo: 'do-pobrania',
+    },
+    {
+      title: 'Ankieta',
+      description: 'Wypełnij ankietę informacyjną o dziecku.',
+      linkLabel: 'Ankieta znajduje się tutaj.',
+      linkTo: 'do-pobrania',
+    },
+    {
+      title: 'Pytania',
+      description:
+        'W ferworze emocji podczas adaptacji łatwo zapomnieć o poruszeniu niektórych kwestii, dlatego najlepiej zapisz sobie wszelkie pytania.',
+    },
+  ] as { title: string; description: string; linkLabel?: string; linkTo?: PageSlug }[],
+}
 
 export const recruitmentForm = {
   title: 'Formularz rekrutacyjny',

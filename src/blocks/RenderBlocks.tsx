@@ -2,6 +2,7 @@ import React from 'react'
 
 import type { Page } from '@/payload-types'
 
+import { AdaptationGuideBlock } from '@/blocks/AdaptationGuide/Component'
 import { ComingSoonBlock } from '@/blocks/ComingSoon/Component'
 import { ContactInfoBlock } from '@/blocks/ContactInfo/Component'
 import { FeaturesBlock } from '@/blocks/Features/Component'
@@ -33,6 +34,8 @@ const renderBlock = (block: Block) => {
       return <TicketBlock {...block} />
     case 'contactInfo':
       return <ContactInfoBlock {...block} />
+    case 'adaptationGuide':
+      return <AdaptationGuideBlock {...block} />
     case 'comingSoon':
       return <ComingSoonBlock {...block} />
     case 'formBlock':

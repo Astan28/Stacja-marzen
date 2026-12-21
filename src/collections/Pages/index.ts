@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
+import { AdaptationGuide } from '../../blocks/AdaptationGuide/config'
 import { ComingSoon } from '../../blocks/ComingSoon/config'
 import { ContactInfo } from '../../blocks/ContactInfo/config'
 import { Features } from '../../blocks/Features/config'
@@ -75,6 +76,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 ReviewsCarousel,
                 Ticket,
                 ContactInfo,
+                AdaptationGuide,
                 ComingSoon,
                 FormBlock,
               ],

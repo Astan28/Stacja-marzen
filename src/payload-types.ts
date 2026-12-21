@@ -163,6 +163,7 @@ export interface Page {
     | ReviewsCarouselBlock
     | TicketBlock
     | ContactInfoBlock
+    | AdaptationGuideBlock
     | ComingSoonBlock
     | FormBlock
   )[];
@@ -469,6 +470,57 @@ export interface ContactInfoBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'contactInfo';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AdaptationGuideBlock".
+ */
+export interface AdaptationGuideBlock {
+  heading: string;
+  intro: string;
+  introNote?: string | null;
+  sections?:
+    | {
+        heading: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  tipsHeading: string;
+  tips: {
+    text: string;
+    id?: string | null;
+  }[];
+  scheduleHeading: string;
+  scheduleDays: {
+    label: string;
+    text: string;
+    id?: string | null;
+  }[];
+  scheduleNote?: string | null;
+  stepsHeading: string;
+  steps: {
+    title: string;
+    description: string;
+    link?: {
+      label?: string | null;
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?: (number | null) | Page;
+      /**
+       * Na przykład /#o-nas albo https://example.com
+       */
+      url?: string | null;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * Pozwala linkować do sekcji, np. „o-nas” działa jako /#o-nas.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'adaptationGuide';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -946,6 +998,7 @@ export interface PagesSelect<T extends boolean = true> {
         reviewsCarousel?: T | ReviewsCarouselBlockSelect<T>;
         ticket?: T | TicketBlockSelect<T>;
         contactInfo?: T | ContactInfoBlockSelect<T>;
+        adaptationGuide?: T | AdaptationGuideBlockSelect<T>;
         comingSoon?: T | ComingSoonBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
       };
@@ -1102,6 +1155,58 @@ export interface ContactInfoBlockSelect<T extends boolean = true> {
   heading?: T;
   description?: T;
   showMap?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AdaptationGuideBlock_select".
+ */
+export interface AdaptationGuideBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  introNote?: T;
+  sections?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        id?: T;
+      };
+  tipsHeading?: T;
+  tips?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  scheduleHeading?: T;
+  scheduleDays?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+        id?: T;
+      };
+  scheduleNote?: T;
+  stepsHeading?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+            };
+        id?: T;
+      };
   anchor?: T;
   id?: T;
   blockName?: T;

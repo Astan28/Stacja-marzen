@@ -9,6 +9,7 @@ import { fileURLToPath } from 'url'
 import config from '../../payload.config'
 import {
   aboutParagraphs,
+  adaptationGuide,
   comingSoonPages,
   features,
   images,
@@ -18,10 +19,10 @@ import {
   siteSettings,
 } from './content'
 
-// 'kontakt', 'opinie' and 'rekrutacja' are not in PageSlug: they get real content
-// below instead of a comingSoon placeholder, but their page ids are still referenced
-// elsewhere (the header nav, the home page's hero/ticket buttons) like the others.
-type AllPageSlug = PageSlug | 'kontakt' | 'opinie' | 'rekrutacja'
+// 'kontakt', 'opinie', 'rekrutacja' and 'adaptacja' are not in PageSlug: they get real
+// content below instead of a comingSoon placeholder, but their page ids are still
+// referenced elsewhere (the header nav, the home page's hero/ticket buttons) like the others.
+type AllPageSlug = PageSlug | 'kontakt' | 'opinie' | 'rekrutacja' | 'adaptacja'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const imageDir = path.resolve(dirname, '../../../design/img')
@@ -235,6 +236,40 @@ pageIds.rekrutacja =
             heading: recruitmentForm.heading,
             description: recruitmentForm.description,
             form: recruitmentFormId,
+          },
+        ],
+      },
+      context,
+    })
+  ).id
+
+pageIds.adaptacja =
+  (await findPageId('adaptacja')) ??
+  (
+    await payload.create({
+      collection: 'pages',
+      data: {
+        title: 'Adaptacja',
+        slug: 'adaptacja',
+        generateSlug: false,
+        _status: 'published',
+        layout: [
+          {
+            blockType: 'adaptationGuide',
+            ...adaptationGuide,
+            tips: adaptationGuide.tips.map((text) => ({ text })),
+            steps: adaptationGuide.steps.map(({ linkTo, linkLabel, ...step }) => ({
+              ...step,
+              ...(linkTo
+                ? {
+                    link: {
+                      label: linkLabel,
+                      type: 'reference' as const,
+                      reference: pageIds[linkTo],
+                    },
+                  }
+                : {}),
+            })),
           },
         ],
       },
