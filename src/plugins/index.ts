@@ -1,6 +1,7 @@
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
+import { s3Storage } from '@payloadcms/storage-s3'
 import { Plugin } from 'payload'
 import { revalidateRedirects } from '@/hooks/revalidateRedirects'
 import { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
@@ -10,6 +11,7 @@ import { Page } from '@/payload-types'
 import { rejectHoneypotSubmission } from '@/hooks/rejectHoneypotSubmission'
 import { getServerSideURL } from '@/utilities/getURL'
 import { SITE_NAME } from '@/utilities/siteName'
+import { MEDIA_BUCKET, mediaPublicBaseUrl } from '@/utilities/mediaStorage'
 
 const generateTitle: GenerateTitle<Page> = ({ doc }) => {
   return doc?.title ? `${doc.title} | ${SITE_NAME}` : SITE_NAME
@@ -22,6 +24,28 @@ const generateURL: GenerateURL<Page> = ({ doc }) => {
 }
 
 export const plugins: Plugin[] = [
+  // Media lives in Neon Object Storage, which branches with the database.
+  // Vercel's filesystem is ephemeral, so local-disk uploads never survive a
+  // deploy or a cold start. Credentials come from the AWS_* variables that
+  // `neon config apply` / `neon env pull` write into .env.
+  s3Storage({
+    bucket: MEDIA_BUCKET,
+    collections: {
+      media: {
+        // Serve objects straight from the bucket instead of proxying every
+        // request through /api/media/file/*. The bucket is public_read, so
+        // Next.js image optimization and the CDN can fetch them directly.
+        disablePayloadAccessControl: true,
+        generateFileURL: ({ filename, prefix }) =>
+          [mediaPublicBaseUrl(), prefix, filename].filter(Boolean).join('/'),
+      },
+    },
+    config: {
+      // Neon requires path-style addressing; credentials and region are read
+      // from the standard AWS env chain.
+      forcePathStyle: true,
+    },
+  }),
   redirectsPlugin({
     collections: ['pages'],
     overrides: {

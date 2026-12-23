@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url'
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 import { redirects } from './redirects'
+import { mediaEndpoint } from './src/utilities/mediaStorage'
 
 const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -25,14 +26,19 @@ const nextConfig: NextConfig = {
     ],
     qualities: [75, 100],
     remotePatterns: [
-      ...[NEXT_PUBLIC_SERVER_URL /* 'https://example.com' */].map((item) => {
-        const url = new URL(item)
+      // mediaEndpoint() is the branch-scoped Neon Object Storage host that
+      // serves Payload uploads. It is empty when the AWS_* variables are not
+      // present (run `neon env pull`), so drop blanks before parsing.
+      ...[NEXT_PUBLIC_SERVER_URL /* 'https://example.com' */, mediaEndpoint()]
+        .filter(Boolean)
+        .map((item) => {
+          const url = new URL(item)
 
-        return {
-          hostname: url.hostname,
-          protocol: url.protocol.replace(':', '') as 'http' | 'https',
-        }
-      }),
+          return {
+            hostname: url.hostname,
+            protocol: url.protocol.replace(':', '') as 'http' | 'https',
+          }
+        }),
     ],
   },
   webpack: (webpackConfig) => {

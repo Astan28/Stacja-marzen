@@ -1,14 +1,8 @@
 import type { CollectionConfig } from 'payload'
 
-import path from 'path'
-import { fileURLToPath } from 'url'
-
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
 import { revalidateSiteAfterChange, revalidateSiteAfterDelete } from '../hooks/revalidateSite'
-
-const filename = fileURLToPath(import.meta.url)
-const dirname = path.dirname(filename)
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -32,8 +26,9 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
-    // Local disk for now. Cloudflare R2 comes with deployment.
-    staticDir: path.resolve(dirname, '../../public/media'),
+    // Files go to Neon Object Storage via the s3Storage plugin in src/plugins.
+    // No staticDir: local disk is disabled, since Vercel's filesystem does not
+    // persist between deploys or survive a cold start.
     mimeTypes: ['image/*'],
     adminThumbnail: 'thumbnail',
     focalPoint: true,
