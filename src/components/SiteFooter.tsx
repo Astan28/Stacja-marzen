@@ -2,6 +2,7 @@ import React from 'react'
 
 import { SmartLink } from '@/components/ButtonLink'
 import { CMSImage } from '@/components/CMSImage'
+import { SocialIcon } from '@/components/icons/SocialIcon'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import { SITE_NAME } from '@/utilities/siteName'
 import { telHref } from '@/utilities/telHref'
@@ -13,8 +14,8 @@ export async function SiteFooter() {
   const { phone, address, email, facebookName, facebookUrl, instagramName, instagramUrl } = settings
 
   const social = [
-    { network: 'Facebook', name: facebookName, url: facebookUrl },
-    { network: 'Instagram', name: instagramName, url: instagramUrl },
+    { icon: 'facebook' as const, network: 'Facebook', name: facebookName, url: facebookUrl },
+    { icon: 'instagram' as const, network: 'Instagram', name: instagramName, url: instagramUrl },
   ].filter((item) => item.name && item.url)
 
   return (
@@ -59,7 +60,8 @@ export async function SiteFooter() {
             <ul>
               {social.map((item) => (
                 <li key={item.network}>
-                  <SmartLink className={linkClass} href={item.url!} newTab>
+                  <SmartLink className={`${linkClass} gap-2`} href={item.url!} newTab>
+                    <SocialIcon className="size-5 shrink-0" network={item.icon} />
                     {item.network}: {item.name}
                   </SmartLink>
                 </li>

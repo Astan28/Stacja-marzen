@@ -10,11 +10,9 @@ export const images = {
   train: { file: 'p11.jpg', alt: 'Drewniana kolejka na zielonym dywanie' },
 } as const
 
-export const comingSoonPages = [
-  { slug: 'do-pobrania', title: 'Do pobrania' },
-] as const
-
-export type PageSlug = (typeof comingSoonPages)[number]['slug']
+// All three comingSoon placeholders have real content now. adaptationGuide's steps
+// below still link to the documents page by this slug, so the type stays for that.
+export type PageSlug = 'do-pobrania'
 
 // The gallery page's own wording. The events below it come from the `events` collection,
 // filled in by `pnpm import:wp` or by hand in the admin panel.
@@ -68,6 +66,27 @@ export const facilityGalleryPage = {
   ],
 } as const
 
+// Matches the live stacjamarzen.com/do-pobrania/ page and design/do-pobrania.html: the
+// same 10 documents, same order. No files are uploaded by the seed script — the client
+// adds the actual PDFs from the admin panel, so every row starts without a `file`.
+export const documentsPage = {
+  title: 'Do pobrania',
+  heading: 'Do pobrania',
+  intro: 'Dokumenty i formularze dla rodziców w jednym miejscu.',
+  titles: [
+    'Statut żłobka',
+    'Regulamin żłobka',
+    'RODO',
+    'Regulamin monitoringu',
+    'Zgoda na wykorzystanie wizerunku',
+    'Kwestionariusz osobowy',
+    'Ankieta',
+    'Wyprawka',
+    'Upoważnienie do odbioru dziecka',
+    'Standardy Ochrony Małoletnich',
+  ],
+} as const
+
 export const siteSettings = {
   siteName: 'Żłobek\nStacja Marzeń',
   phone: '735 66 41 41',
@@ -114,8 +133,8 @@ export const features = [
   },
 ] as const
 
-// Content taken from design/adaptacja.html. `linkTo` on a step is a page slug from
-// comingSoonPages/AllPageSlug, resolved to a real page reference when seeding.
+// Content taken from design/adaptacja.html. `linkTo` on a step is a page slug,
+// resolved to a real page reference when seeding.
 export const adaptationGuide = {
   heading: 'Adaptacja',
   intro:

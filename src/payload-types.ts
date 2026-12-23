@@ -71,6 +71,7 @@ export interface Config {
     events: Event;
     reviews: Review;
     media: Media;
+    documents: Document;
     users: User;
     redirects: Redirect;
     forms: Form;
@@ -92,6 +93,7 @@ export interface Config {
     events: EventsSelect<false> | EventsSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
@@ -172,6 +174,7 @@ export interface Page {
     | BirthdayOfferBlock
     | EventsArchiveBlock
     | FacilityGalleryBlock
+    | DocumentsListBlock
     | ComingSoonBlock
     | FormBlock
   )[];
@@ -697,6 +700,51 @@ export interface FacilityGalleryBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DocumentsListBlock".
+ */
+export interface DocumentsListBlock {
+  heading: string;
+  intro?: string | null;
+  items?:
+    | {
+        title: string;
+        /**
+         * Można dodać później — bez pliku wiersz pokazuje samą nazwę.
+         */
+        file?: (number | null) | Document;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'documentsList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  /**
+   * Np. "Statut żłobka". Widoczna na stronie i użyta jako nazwa pobieranego pliku.
+   */
+  title: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ComingSoonBlock".
  */
 export interface ComingSoonBlock {
@@ -1160,6 +1208,10 @@ export interface PayloadLockedDocument {
         value: number | Media;
       } | null)
     | ({
+        relationTo: 'documents';
+        value: number | Document;
+      } | null)
+    | ({
         relationTo: 'users';
         value: number | User;
       } | null)
@@ -1245,6 +1297,7 @@ export interface PagesSelect<T extends boolean = true> {
         birthdayOffer?: T | BirthdayOfferBlockSelect<T>;
         eventsArchive?: T | EventsArchiveBlockSelect<T>;
         facilityGallery?: T | FacilityGalleryBlockSelect<T>;
+        documentsList?: T | DocumentsListBlockSelect<T>;
         comingSoon?: T | ComingSoonBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
       };
@@ -1611,6 +1664,23 @@ export interface FacilityGalleryBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DocumentsListBlock_select".
+ */
+export interface DocumentsListBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        file?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ComingSoonBlock_select".
  */
 export interface ComingSoonBlockSelect<T extends boolean = true> {
@@ -1712,6 +1782,26 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents_select".
+ */
+export interface DocumentsSelect<T extends boolean = true> {
+  title?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

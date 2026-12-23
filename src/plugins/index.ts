@@ -39,6 +39,13 @@ export const plugins: Plugin[] = [
         generateFileURL: ({ filename, prefix }) =>
           [mediaPublicBaseUrl(), prefix, filename].filter(Boolean).join('/'),
       },
+      documents: {
+        // Same bucket as `media`, under its own prefix so PDFs don't mix with images.
+        prefix: 'documents',
+        disablePayloadAccessControl: true,
+        generateFileURL: ({ filename, prefix }) =>
+          [mediaPublicBaseUrl(), prefix, filename].filter(Boolean).join('/'),
+      },
     },
     config: {
       // Neon requires path-style addressing; credentials and region are read

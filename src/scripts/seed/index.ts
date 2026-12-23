@@ -15,8 +15,8 @@ import {
   activities,
   adaptationGuide,
   birthdayOffer,
-  comingSoonPages,
   dailySchedule,
+  documentsPage,
   facilityGalleryPage,
   features,
   galleryPage,
@@ -35,6 +35,7 @@ type AllPageSlug =
   | PageSlug
   | 'zdjecia'
   | 'zdjecia-placowki'
+  | 'do-pobrania'
   | 'kontakt'
   | 'opinie'
   | 'rekrutacja'
@@ -178,23 +179,6 @@ for (const [index, review] of reviews.entries()) {
 }
 
 const pageIds = {} as Record<AllPageSlug, number>
-for (const { slug, title } of comingSoonPages) {
-  pageIds[slug] =
-    (await findPageId(slug)) ??
-    (
-      await payload.create({
-        collection: 'pages',
-        data: {
-          title,
-          slug,
-          generateSlug: false,
-          _status: 'published',
-          layout: [{ blockType: 'comingSoon', heading: title }],
-        },
-        context,
-      })
-    ).id
-}
 
 const toPage = (slug: AllPageSlug, label: string) => ({
   label,
@@ -228,6 +212,18 @@ pageIds['zdjecia-placowki'] = await ensurePage('zdjecia-placowki', {
       heading: facilityGalleryPage.heading,
       intro: facilityGalleryPage.intro,
       items: facilityItems,
+    },
+  ],
+})
+
+pageIds['do-pobrania'] = await ensurePage('do-pobrania', {
+  title: documentsPage.title,
+  layout: [
+    {
+      blockType: 'documentsList',
+      heading: documentsPage.heading,
+      intro: documentsPage.intro,
+      items: documentsPage.titles.map((title) => ({ title })),
     },
   ],
 })

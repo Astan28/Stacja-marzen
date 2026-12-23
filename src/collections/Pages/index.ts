@@ -7,6 +7,7 @@ import { AdaptationGuide } from '../../blocks/AdaptationGuide/config'
 import { BirthdayOffer } from '../../blocks/BirthdayOffer/config'
 import { ComingSoon } from '../../blocks/ComingSoon/config'
 import { DailySchedule } from '../../blocks/DailySchedule/config'
+import { DocumentsList } from '../../blocks/DocumentsList/config'
 import { EventsArchive } from '../../blocks/EventsArchive/config'
 import { FacilityGallery } from '../../blocks/FacilityGallery/config'
 import { ContactInfo } from '../../blocks/ContactInfo/config'
@@ -89,6 +90,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 BirthdayOffer,
                 EventsArchive,
                 FacilityGallery,
+                DocumentsList,
                 ComingSoon,
                 FormBlock,
               ],
