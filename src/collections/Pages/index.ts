@@ -8,6 +8,7 @@ import { BirthdayOffer } from '../../blocks/BirthdayOffer/config'
 import { ComingSoon } from '../../blocks/ComingSoon/config'
 import { DailySchedule } from '../../blocks/DailySchedule/config'
 import { EventsArchive } from '../../blocks/EventsArchive/config'
+import { FacilityGallery } from '../../blocks/FacilityGallery/config'
 import { ContactInfo } from '../../blocks/ContactInfo/config'
 import { Features } from '../../blocks/Features/config'
 import { FormBlock } from '../../blocks/Form/config'
@@ -87,6 +88,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 Activities,
                 BirthdayOffer,
                 EventsArchive,
+                FacilityGallery,
                 ComingSoon,
                 FormBlock,
               ],

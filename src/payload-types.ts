@@ -171,6 +171,7 @@ export interface Page {
     | ActivitiesBlock
     | BirthdayOfferBlock
     | EventsArchiveBlock
+    | FacilityGalleryBlock
     | ComingSoonBlock
     | FormBlock
   )[];
@@ -671,6 +672,28 @@ export interface EventsArchiveBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'eventsArchive';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FacilityGalleryBlock".
+ */
+export interface FacilityGalleryBlock {
+  heading: string;
+  intro?: string | null;
+  items?:
+    | {
+        image: number | Media;
+        category: 'sale' | 'korytarz' | 'zaplecze';
+        /**
+         * Zajmuje dwa razy więcej miejsca w siatce.
+         */
+        large?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'facilityGallery';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1221,6 +1244,7 @@ export interface PagesSelect<T extends boolean = true> {
         activities?: T | ActivitiesBlockSelect<T>;
         birthdayOffer?: T | BirthdayOfferBlockSelect<T>;
         eventsArchive?: T | EventsArchiveBlockSelect<T>;
+        facilityGallery?: T | FacilityGalleryBlockSelect<T>;
         comingSoon?: T | ComingSoonBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
       };
@@ -1564,6 +1588,24 @@ export interface BirthdayOfferBlockSelect<T extends boolean = true> {
 export interface EventsArchiveBlockSelect<T extends boolean = true> {
   heading?: T;
   intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FacilityGalleryBlock_select".
+ */
+export interface FacilityGalleryBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        category?: T;
+        large?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }

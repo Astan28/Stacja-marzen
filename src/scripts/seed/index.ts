@@ -6,6 +6,7 @@ import path from 'path'
 import { getPayload } from 'payload'
 import { fileURLToPath } from 'url'
 
+import type { FacilityCategory } from '../../blocks/FacilityGallery/config'
 import type { Page } from '../../payload-types'
 
 import config from '../../payload.config'
@@ -16,6 +17,7 @@ import {
   birthdayOffer,
   comingSoonPages,
   dailySchedule,
+  facilityGalleryPage,
   features,
   galleryPage,
   images,
@@ -32,6 +34,7 @@ import {
 type AllPageSlug =
   | PageSlug
   | 'zdjecia'
+  | 'zdjecia-placowki'
   | 'kontakt'
   | 'opinie'
   | 'rekrutacja'
@@ -49,8 +52,13 @@ const context = { disableRevalidate: true }
 
 const payload = await getPayload({ config })
 
-const ensureImage = async (key: keyof typeof images): Promise<number> => {
-  const { file, alt, ...focal } = images[key]
+/** Uploads a design/img file, or returns the existing Media id for the same alt text. */
+const ensureImage = async (image: {
+  file: string
+  alt: string
+  focalX?: number
+}): Promise<number> => {
+  const { file, alt, focalX } = image
   const existing = await payload.find({
     collection: 'media',
     where: { alt: { equals: alt } },
@@ -62,7 +70,7 @@ const ensureImage = async (key: keyof typeof images): Promise<number> => {
 
   const created = await payload.create({
     collection: 'media',
-    data: { alt, ...('focalX' in focal ? { focalX: focal.focalX, focalY: 50 } : {}) },
+    data: { alt, ...(focalX !== undefined ? { focalX, focalY: 50 } : {}) },
     filePath: path.join(imageDir, file),
     context,
   })
@@ -147,12 +155,21 @@ const findPageId = async (slug: string): Promise<number | undefined> => {
 }
 
 const media = {
-  logo: await ensureImage('logo'),
-  hero: await ensureImage('hero'),
-  about: await ensureImage('about'),
-  hall: await ensureImage('hall'),
-  corridor: await ensureImage('corridor'),
-  train: await ensureImage('train'),
+  logo: await ensureImage(images.logo),
+  hero: await ensureImage(images.hero),
+  about: await ensureImage(images.about),
+  hall: await ensureImage(images.hall),
+  corridor: await ensureImage(images.corridor),
+  train: await ensureImage(images.train),
+}
+
+const facilityItems: { image: number; category: FacilityCategory; large: boolean }[] = []
+for (const photo of facilityGalleryPage.photos) {
+  facilityItems.push({
+    image: await ensureImage({ file: photo.file, alt: photo.alt }),
+    category: photo.category,
+    large: photo.large,
+  })
 }
 
 const reviewIds: number[] = []
@@ -200,6 +217,18 @@ pageIds.zdjecia = await ensurePage('zdjecia', {
   // Only the wording: /zdjecia renders the event list itself.
   layout: [
     { blockType: 'eventsArchive', heading: galleryPage.heading, intro: galleryPage.intro },
+  ],
+})
+
+pageIds['zdjecia-placowki'] = await ensurePage('zdjecia-placowki', {
+  title: facilityGalleryPage.title,
+  layout: [
+    {
+      blockType: 'facilityGallery',
+      heading: facilityGalleryPage.heading,
+      intro: facilityGalleryPage.intro,
+      items: facilityItems,
+    },
   ],
 })
 

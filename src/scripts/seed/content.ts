@@ -11,7 +11,6 @@ export const images = {
 } as const
 
 export const comingSoonPages = [
-  { slug: 'zdjecia-placowki', title: 'Zdjęcia placówki' },
   { slug: 'do-pobrania', title: 'Do pobrania' },
 ] as const
 
@@ -24,6 +23,50 @@ export const galleryPage = {
   heading: 'Z życia żłobka',
   intro: 'Kolaże z zajęć, świąt i spotkań. Kliknij, aby zobaczyć wydarzenie.',
 }
+
+// Taken from design/zdjecia-placowka.html. `large` there was a grid-row span of 2.
+// The three photos already used elsewhere on the site (hall/corridor/train in `images`
+// above) keep their existing alt text, so the seed script reuses those Media records
+// instead of uploading the same file again under a second description.
+export const facilityGalleryPage = {
+  title: 'Zdjęcia placówki',
+  heading: 'Nasza placówka',
+  intro: 'Wybierz miejsce, a potem kliknij zdjęcie, aby je powiększyć.',
+  photos: [
+    { file: images.hall.file, alt: images.hall.alt, category: 'sale', large: true },
+    { file: images.corridor.file, alt: images.corridor.alt, category: 'korytarz', large: false },
+    { file: 'p14.jpg', alt: 'Pluszowy miś przy drewnianym płotku', category: 'sale', large: true },
+    { file: images.train.file, alt: images.train.alt, category: 'sale', large: false },
+    { file: 'p13.jpg', alt: 'Sala zabaw z namiotem', category: 'sale', large: true },
+    {
+      file: 'p10.jpg',
+      alt: 'Korytarz z malowidłem lokomotywy',
+      category: 'korytarz',
+      large: false,
+    },
+    { file: 'p04.jpg', alt: 'Zielona sala zabaw', category: 'sale', large: false },
+    {
+      file: 'p06.jpg',
+      alt: 'Napis „Stacja Marzeń” na ścianie korytarza',
+      category: 'korytarz',
+      large: false,
+    },
+    {
+      file: 'p09.jpg',
+      alt: 'Sala zabaw z regałami i stolikami',
+      category: 'sale',
+      large: false,
+    },
+    { file: 'p12.jpg', alt: 'Korytarz udekorowany balonami', category: 'korytarz', large: true },
+    {
+      file: 'p03.jpg',
+      alt: 'Szatnia z kolorowymi szafkami dla dzieci',
+      category: 'zaplecze',
+      large: false,
+    },
+    { file: 'p05.jpg', alt: 'Duża sala zabaw ze stolikami', category: 'sale', large: false },
+  ],
+} as const
 
 export const siteSettings = {
   siteName: 'Żłobek\nStacja Marzeń',
