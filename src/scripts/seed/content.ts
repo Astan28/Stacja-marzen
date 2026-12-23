@@ -11,12 +11,19 @@ export const images = {
 } as const
 
 export const comingSoonPages = [
-  { slug: 'zdjecia', title: 'Z życia żłobka' },
   { slug: 'zdjecia-placowki', title: 'Zdjęcia placówki' },
   { slug: 'do-pobrania', title: 'Do pobrania' },
 ] as const
 
 export type PageSlug = (typeof comingSoonPages)[number]['slug']
+
+// The gallery page's own wording. The events below it come from the `events` collection,
+// filled in by `pnpm import:wp` or by hand in the admin panel.
+export const galleryPage = {
+  title: 'Z życia żłobka',
+  heading: 'Z życia żłobka',
+  intro: 'Kolaże z zajęć, świąt i spotkań. Kliknij, aby zobaczyć wydarzenie.',
+}
 
 export const siteSettings = {
   siteName: 'Żłobek\nStacja Marzeń',

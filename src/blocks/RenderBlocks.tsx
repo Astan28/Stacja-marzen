@@ -8,6 +8,7 @@ import { BirthdayOfferBlock } from '@/blocks/BirthdayOffer/Component'
 import { ComingSoonBlock } from '@/blocks/ComingSoon/Component'
 import { ContactInfoBlock } from '@/blocks/ContactInfo/Component'
 import { DailyScheduleBlock } from '@/blocks/DailySchedule/Component'
+import { EventsArchiveBlock } from '@/blocks/EventsArchive/Component'
 import { FeaturesBlock } from '@/blocks/Features/Component'
 import { FormBlock, type FormBlockType } from '@/blocks/Form/Component'
 import { GalleryPreviewBlock } from '@/blocks/GalleryPreview/Component'
@@ -48,6 +49,8 @@ const renderBlock = (block: Block) => {
       return <ActivitiesBlock {...block} />
     case 'birthdayOffer':
       return <BirthdayOfferBlock {...block} />
+    case 'eventsArchive':
+      return <EventsArchiveBlock {...block} />
     case 'comingSoon':
       return <ComingSoonBlock {...block} />
     case 'formBlock':

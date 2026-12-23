@@ -6,6 +6,7 @@ import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { Events } from './collections/Events'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Reviews } from './collections/Reviews'
@@ -70,7 +71,7 @@ export default buildConfig({
     defaultFromAddress: process.env.RESEND_FROM_EMAIL || 'formularz@stacjamarzen.com',
     defaultFromName: 'Stacja Marzeń',
   }),
-  collections: [Pages, Reviews, Media, Users],
+  collections: [Pages, Events, Reviews, Media, Users],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, SiteSettings],
   plugins,

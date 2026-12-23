@@ -23,7 +23,10 @@ export async function generateStaticParams() {
     },
   })
 
-  return pages.docs.filter((doc) => doc.slug !== 'home').map(({ slug }) => ({ slug }))
+  // 'zdjecia' has its own route, which renders the event list instead of the page's blocks.
+  return pages.docs
+    .filter((doc) => doc.slug !== 'home' && doc.slug !== 'zdjecia')
+    .map(({ slug }) => ({ slug }))
 }
 
 type Args = {

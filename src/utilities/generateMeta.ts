@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import type { Config, Media, Page } from '../payload-types'
+import type { Config, Event, Media, Page } from '../payload-types'
 
 import { getServerSideURL } from './getURL'
 import { mergeOpenGraph } from './mergeOpenGraph'
@@ -15,8 +15,15 @@ const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   return url ? getServerSideURL() + url : undefined
 }
 
-export const generateMeta = async (args: { doc: Partial<Page> | null }): Promise<Metadata> => {
-  const { doc } = args
+/** Pages and events both carry a title, a slug and the SEO plugin's `meta` group. */
+type MetaDoc = Partial<Page> | Partial<Event>
+
+export const generateMeta = async (args: {
+  doc: MetaDoc | null
+  /** Address of the document, for pages that do not sit at `/<slug>`. */
+  path?: string
+}): Promise<Metadata> => {
+  const { doc, path } = args
 
   const ogImage = getImageURL(doc?.meta?.image)
 
@@ -31,7 +38,7 @@ export const generateMeta = async (args: { doc: Partial<Page> | null }): Promise
       description: doc?.meta?.description || '',
       images: ogImage ? [{ url: ogImage }] : undefined,
       title,
-      url: doc?.slug ? pagePath(doc.slug) : '/',
+      url: path ?? (doc?.slug ? pagePath(doc.slug) : '/'),
     }),
     title,
   }

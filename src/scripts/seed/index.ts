@@ -6,6 +6,8 @@ import path from 'path'
 import { getPayload } from 'payload'
 import { fileURLToPath } from 'url'
 
+import type { Page } from '../../payload-types'
+
 import config from '../../payload.config'
 import {
   aboutParagraphs,
@@ -15,6 +17,7 @@ import {
   comingSoonPages,
   dailySchedule,
   features,
+  galleryPage,
   images,
   type PageSlug,
   pricing,
@@ -28,6 +31,7 @@ import {
 // nav, the home page's hero/ticket buttons) like the others.
 type AllPageSlug =
   | PageSlug
+  | 'zdjecia'
   | 'kontakt'
   | 'opinie'
   | 'rekrutacja'
@@ -83,6 +87,51 @@ const ensureReview = async (review: (typeof reviews)[number], order: number): Pr
   })
 
   return created.id
+}
+
+/**
+ * Creates a page, or fills in one that is still just a `comingSoon` placeholder from an
+ * earlier run. A page the client has already edited is left exactly as it is.
+ */
+const ensurePage = async (
+  slug: string,
+  data: { title: string; layout: Page['layout'] },
+): Promise<number> => {
+  const existing = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: slug } },
+    limit: 1,
+    depth: 0,
+    draft: true,
+  })
+
+  const page = existing.docs[0]
+
+  if (!page) {
+    const created = await payload.create({
+      collection: 'pages',
+      data: { ...data, slug, generateSlug: false, _status: 'published' },
+      context,
+    })
+
+    return created.id
+  }
+
+  const isPlaceholder =
+    page.layout?.length === 1 && page.layout[0]?.blockType === 'comingSoon'
+
+  if (isPlaceholder) {
+    payload.logger.info(`Replacing the placeholder on /${slug} with its real content.`)
+
+    await payload.update({
+      collection: 'pages',
+      id: page.id,
+      data: { ...data, _status: 'published' },
+      context,
+    })
+  }
+
+  return page.id
 }
 
 const findPageId = async (slug: string): Promise<number | undefined> => {
@@ -144,6 +193,14 @@ const paragraph = (text: string) => ({
   indent: 0,
   textFormat: 0,
   children: [{ type: 'text', version: 1, text, detail: 0, format: 0, mode: 'normal', style: '' }],
+})
+
+pageIds.zdjecia = await ensurePage('zdjecia', {
+  title: galleryPage.title,
+  // Only the wording: /zdjecia renders the event list itself.
+  layout: [
+    { blockType: 'eventsArchive', heading: galleryPage.heading, intro: galleryPage.intro },
+  ],
 })
 
 pageIds.opinie =

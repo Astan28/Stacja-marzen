@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
+    events: Event;
     reviews: Review;
     media: Media;
     users: User;
@@ -88,6 +89,7 @@ export interface Config {
   };
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -168,6 +170,7 @@ export interface Page {
     | DailyScheduleBlock
     | ActivitiesBlock
     | BirthdayOfferBlock
+    | EventsArchiveBlock
     | ComingSoonBlock
     | FormBlock
   )[];
@@ -226,6 +229,7 @@ export interface Media {
    * Co widać na zdjęciu. Czytają to osoby niewidome i wyszukiwarki.
    */
   alt: string;
+  _objectKey?: string | null;
   folder?: (number | null) | FolderInterface;
   updatedAt: string;
   createdAt: string;
@@ -656,6 +660,20 @@ export interface BirthdayOfferBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EventsArchiveBlock".
+ */
+export interface EventsArchiveBlock {
+  /**
+   * Same wydarzenia dodaje się w zakładce „Z życia żłobka”. Tutaj ustawiasz tylko tekst nad galerią.
+   */
+  heading: string;
+  intro?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'eventsArchive';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ComingSoonBlock".
  */
 export interface ComingSoonBlock {
@@ -859,6 +877,69 @@ export interface Form {
   createdAt: string;
 }
 /**
+ * Kolaże zdjęć z zajęć, świąt i spotkań. Najnowsze wydarzenia pokazują się na stronie „Z życia żłobka” jako pierwsze.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  /**
+   * Np. „Odwiedziny alpak”. Powtarzające się tytuły rozróżnia data.
+   */
+  title: string;
+  /**
+   * Zdjęcie na kafelku w galerii i na górze strony wydarzenia.
+   */
+  cover: number | Media;
+  /**
+   * Kilka zdań o tym, co się działo. Można zostawić puste.
+   */
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Dodatkowe zdjęcia pod opisem. Można je powiększyć kliknięciem. Zostaw puste, jeśli wystarczy jeden kolaż.
+   */
+  gallery?: (number | Media)[] | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * Decyduje o kolejności w galerii.
+   */
+  eventDate: string;
+  /**
+   * Po tym filtrują przyciski nad galerią.
+   */
+  category: 'zajecia' | 'wydarzenia' | 'urodziny' | 'inne';
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -1044,6 +1125,10 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
+        relationTo: 'events';
+        value: number | Event;
+      } | null)
+    | ({
         relationTo: 'reviews';
         value: number | Review;
       } | null)
@@ -1135,6 +1220,7 @@ export interface PagesSelect<T extends boolean = true> {
         dailySchedule?: T | DailyScheduleBlockSelect<T>;
         activities?: T | ActivitiesBlockSelect<T>;
         birthdayOffer?: T | BirthdayOfferBlockSelect<T>;
+        eventsArchive?: T | EventsArchiveBlockSelect<T>;
         comingSoon?: T | ComingSoonBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
       };
@@ -1473,6 +1559,16 @@ export interface BirthdayOfferBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EventsArchiveBlock_select".
+ */
+export interface EventsArchiveBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ComingSoonBlock_select".
  */
 export interface ComingSoonBlockSelect<T extends boolean = true> {
@@ -1497,6 +1593,30 @@ export interface FormBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  title?: T;
+  cover?: T;
+  description?: T;
+  gallery?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  eventDate?: T;
+  category?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "reviews_select".
  */
 export interface ReviewsSelect<T extends boolean = true> {
@@ -1513,6 +1633,7 @@ export interface ReviewsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   folder?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1988,10 +2109,15 @@ export interface TaskSchedulePublish {
   input: {
     type?: ('publish' | 'unpublish') | null;
     locale?: string | null;
-    doc?: {
-      relationTo: 'pages';
-      value: number | Page;
-    } | null;
+    doc?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'events';
+          value: number | Event;
+        } | null);
     global?: string | null;
     user?: {
       relationTo: 'users';
