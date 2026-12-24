@@ -253,6 +253,30 @@ test.describe('rekrutacja page', () => {
     await expect(main.getByText('Dziękujemy za zgłoszenie!')).toBeVisible()
   })
 
+  test('does not send without consent, and explains why in Polish', async ({ page }) => {
+    await page.goto('/rekrutacja')
+    const main = page.getByRole('main')
+
+    let submissionRequests = 0
+    await page.route('**/api/form-submissions', (route) => {
+      submissionRequests += 1
+      return route.abort()
+    })
+
+    await main.getByLabel('Imię i nazwisko zgłaszającego').fill('Jan Kowalski')
+    await main.getByLabel('E-mail').fill('to-nie-email')
+    await main.getByLabel('Telefon').fill('123456789')
+    await main.getByLabel('Imię dziecka').fill('Zosia')
+    await main.getByLabel('Data urodzenia dziecka').fill('2024-05-01')
+    await main.getByLabel('Przewidywany termin rozpoczęcia opieki').fill('2027-09-01')
+
+    await main.getByRole('button', { name: 'Wyślij' }).click()
+
+    await expect(main.getByText('Wpisz poprawny adres e-mail.')).toBeVisible()
+    await expect(main.getByText('Zaznacz to pole, aby wysłać formularz.')).toBeVisible()
+    expect(submissionRequests).toBe(0)
+  })
+
   test('a filled-in honeypot field skips the real submission', async ({ page }) => {
     await page.goto('/rekrutacja')
     const main = page.getByRole('main')

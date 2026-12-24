@@ -149,7 +149,8 @@ export const FormBlock: React.FC<
             {isLoading && !hasSubmitted && <p>Wysyłanie…</p>}
             {failed && <SubmitFailedNotice contact={contact} />}
             {!hasSubmitted && (
-              <form id={formID} onSubmit={handleSubmit(onSubmit)}>
+              // noValidate: the browser's own bubbles follow its UI language, often English.
+              <form id={formID} noValidate onSubmit={handleSubmit(onSubmit)}>
                 <div className="mb-4 last:mb-0">
                   {formFromProps &&
                     formFromProps.fields &&
