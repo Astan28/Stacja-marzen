@@ -2,7 +2,6 @@ import React from 'react'
 
 import type { FacilityGalleryBlock as Props } from '@/payload-types'
 
-import { facilityCategories } from '@/blocks/FacilityGallery/config'
 import { FacilityMosaic, type FacilityPhoto } from '@/components/Gallery/FacilityMosaic'
 
 export const FacilityGalleryBlock: React.FC<Props> = ({ heading, intro, items }) => {
@@ -10,7 +9,6 @@ export const FacilityGalleryBlock: React.FC<Props> = ({ heading, intro, items })
     .filter((item) => typeof item.image === 'object' && item.image !== null)
     .map((item) => ({
       image: item.image as Exclude<typeof item.image, number>,
-      category: item.category,
       large: item.large,
     }))
 
@@ -21,7 +19,7 @@ export const FacilityGalleryBlock: React.FC<Props> = ({ heading, intro, items })
         {intro && <p className="max-w-[40em]">{intro}</p>}
       </div>
 
-      <FacilityMosaic categories={facilityCategories} photos={photos} />
+      <FacilityMosaic photos={photos} />
     </section>
   )
 }

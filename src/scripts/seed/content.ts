@@ -29,7 +29,7 @@ export const galleryPage = {
 export const facilityGalleryPage = {
   title: 'Zdjęcia placówki',
   heading: 'Nasza placówka',
-  intro: 'Wybierz miejsce, a potem kliknij zdjęcie, aby je powiększyć.',
+  intro: 'Kliknij zdjęcie, aby je powiększyć.',
   photos: [
     { file: images.hall.file, alt: images.hall.alt, category: 'sale', large: true },
     { file: images.corridor.file, alt: images.corridor.alt, category: 'korytarz', large: false },
@@ -385,7 +385,7 @@ export const recruitmentForm = {
   title: 'Formularz rekrutacyjny',
   heading: 'Zapisz dziecko do żłobka',
   description:
-    'Wypełnij krótki formularz, a oddzwonimy, żeby umówić się na wizytę. Możesz też zadzwonić od razu.',
+    'Wypełnij krótki formularz, a oddzwonimy, żeby porozmawiać i umówić się na wizytę. Możesz też zadzwonić od razu.',
   // Placeholder wording: the client still needs to confirm the exact RODO consent text.
   consentLabel:
     'Wyrażam zgodę na przetwarzanie danych osobowych podanych w formularzu w celu rozpatrzenia zgłoszenia rekrutacyjnego (treść zgody do potwierdzenia przez klienta).',

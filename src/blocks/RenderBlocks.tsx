@@ -12,7 +12,8 @@ import { DocumentsListBlock } from '@/blocks/DocumentsList/Component'
 import { EventsArchiveBlock } from '@/blocks/EventsArchive/Component'
 import { FacilityGalleryBlock } from '@/blocks/FacilityGallery/Component'
 import { FeaturesBlock } from '@/blocks/Features/Component'
-import { FormBlock, type FormBlockType } from '@/blocks/Form/Component'
+import { type FormBlockType } from '@/blocks/Form/Component'
+import { FormBlockWithContact } from '@/blocks/Form/FormBlockWithContact'
 import { GalleryPreviewBlock } from '@/blocks/GalleryPreview/Component'
 import { HeroBlock } from '@/blocks/Hero/Component'
 import { PricingBlock } from '@/blocks/Pricing/Component'
@@ -60,7 +61,7 @@ const renderBlock = (block: Block) => {
     case 'comingSoon':
       return <ComingSoonBlock {...block} />
     case 'formBlock':
-      return <FormBlock {...(block as unknown as FormBlockType)} />
+      return <FormBlockWithContact {...(block as unknown as FormBlockType)} />
     default:
       return null
   }

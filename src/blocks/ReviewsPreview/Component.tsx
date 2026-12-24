@@ -2,9 +2,9 @@ import React from 'react'
 
 import type { ReviewsPreviewBlock as Props } from '@/payload-types'
 
+import { ReviewsTrain } from '@/blocks/ReviewsCarousel/ReviewsTrain'
 import { ButtonLink } from '@/components/ButtonLink'
 import { resolveLink } from '@/utilities/resolveLink'
-import { starsLabel } from '@/utilities/starsLabel'
 
 export const ReviewsPreviewBlock: React.FC<Props> = ({
   heading,
@@ -23,36 +23,20 @@ export const ReviewsPreviewBlock: React.FC<Props> = ({
           {heading}
         </h2>
         {ratingSummary && <p className="mt-2 text-center font-extrabold">{ratingSummary}</p>}
-
-        <div className="mt-10 flex flex-wrap gap-7">
-          {items.map((review) => (
-            <figure
-              className="border-navy min-w-0 flex-[1_1_320px] rounded-[28px_28px_28px_6px] border-[3px] bg-white p-8"
-              key={review.id}
-            >
-              <div
-                aria-label={starsLabel(review.rating)}
-                className="text-star text-[22px] tracking-[2px]"
-                role="img"
-              >
-                {'★'.repeat(review.rating)}
-              </div>
-              <blockquote className="mt-2 text-[17px]">„{review.text}”</blockquote>
-              <figcaption className="font-display text-author mt-4 font-semibold">
-                {review.name}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        {link && (
-          <div className="mt-9 text-center">
-            <ButtonLink href={link.href} newTab={link.newTab} size="lg" variant="navy">
-              {link.label}
-            </ButtonLink>
-          </div>
-        )}
       </div>
+
+      {/* Outside content-width so the train runs off both edges of the screen. */}
+      <div className="mt-10">
+        <ReviewsTrain reviews={items} />
+      </div>
+
+      {link && (
+        <div className="content-width mt-9 text-center">
+          <ButtonLink href={link.href} newTab={link.newTab} size="lg" variant="navy">
+            {link.label}
+          </ButtonLink>
+        </div>
+      )}
     </section>
   )
 }

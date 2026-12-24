@@ -5,7 +5,7 @@ import { anchorField } from '../../fields/anchor'
 export const ReviewsCarousel: Block = {
   slug: 'reviewsCarousel',
   interfaceName: 'ReviewsCarouselBlock',
-  labels: { singular: 'Karuzela opinii', plural: 'Karuzela opinii' },
+  labels: { singular: 'Pociąg opinii', plural: 'Pociąg opinii' },
   fields: [
     { name: 'heading', type: 'text', label: 'Nagłówek', required: true },
     {

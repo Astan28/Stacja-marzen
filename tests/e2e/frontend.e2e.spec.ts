@@ -214,7 +214,7 @@ test.describe('oferta-dodatkowa page', () => {
 })
 
 test.describe('opinie page', () => {
-  test('shows a review and lets you page through them', async ({ page }) => {
+  test('shows the reviews as a train you can scroll along', async ({ page }) => {
     await page.goto('/opinie')
     const main = page.getByRole('main')
 
@@ -222,15 +222,12 @@ test.describe('opinie page', () => {
       main.getByRole('heading', { level: 2, name: 'Opinie rodziców', exact: true }),
     ).toBeVisible()
     await expect(main.getByText('Katarzyna')).toBeVisible()
-    await expect(main.getByText('1 z 10')).toBeVisible()
+
+    const track = main.getByRole('list', { name: 'Opinie rodziców' })
+    await expect(track.getByRole('listitem')).toHaveCount(10)
 
     await main.getByRole('button', { name: 'Następna opinia' }).click()
-    await expect(main.getByText('Donata')).toBeVisible()
-    await expect(main.getByText('2 z 10')).toBeVisible()
-
-    await main.getByRole('button', { name: 'Poprzednia opinia' }).click()
-    await expect(main.getByText('Katarzyna')).toBeVisible()
-    await expect(main.getByText('1 z 10')).toBeVisible()
+    await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
   })
 })
 

@@ -79,9 +79,9 @@ export default async function GalleryPage({ searchParams: searchParamsPromise }:
             Nie ma jeszcze wydarzeń w tej kategorii. Zajrzyj do nas wkrótce.
           </p>
         ) : (
-          <ul className="flex flex-wrap gap-6">
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-x-9 gap-y-11 py-2">
             {events.docs.map((event, index) => (
-              <EventCard eager={index < 3} event={event} key={event.id} />
+              <EventCard eager={index < 3} event={event} index={index} key={event.id} />
             ))}
           </ul>
         )}

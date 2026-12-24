@@ -7,6 +7,7 @@ import { useForm, FormProvider } from 'react-hook-form'
 import RichText from '@/components/RichText'
 import { buttonStyles } from '@/components/ButtonLink'
 import { HONEYPOT_FIELD_NAME } from '@/utilities/honeypot'
+import { telHref } from '@/utilities/telHref'
 
 import { fields } from './fields'
 import { getClientSideURL } from '@/utilities/getURL'
@@ -21,13 +22,17 @@ export type FormBlockType = {
   form: FormType
 }
 
+type Contact = { phone?: string | null; email?: string | null }
+
 export const FormBlock: React.FC<
   {
     id?: string
+    contact?: Contact
   } & FormBlockType
 > = (props) => {
   const {
     anchor,
+    contact,
     eyebrow,
     heading,
     description,
@@ -47,14 +52,14 @@ export const FormBlock: React.FC<
 
   const [isLoading, setIsLoading] = useState(false)
   const [hasSubmitted, setHasSubmitted] = useState<boolean>()
-  const [error, setError] = useState<{ message: string; status?: string } | undefined>()
+  const [failed, setFailed] = useState(false)
   const router = useRouter()
 
   const onSubmit = useCallback(
     (data: FormFieldBlock[]) => {
       let loadingTimerID: ReturnType<typeof setTimeout>
       const submitForm = async () => {
-        setError(undefined)
+        setFailed(false)
 
         const { [HONEYPOT_FIELD_NAME]: honeypotValue, ...fieldData } = data as unknown as Record<
           string,
@@ -91,18 +96,12 @@ export const FormBlock: React.FC<
             method: 'POST',
           })
 
-          const res = await req.json()
-
           clearTimeout(loadingTimerID)
 
-          if (req.status >= 400) {
+          if (!req.ok) {
+            console.warn('Form submission failed', req.status, await req.text())
             setIsLoading(false)
-
-            setError({
-              message: res.errors?.[0]?.message || 'Internal Server Error',
-              status: res.status,
-            })
-
+            setFailed(true)
             return
           }
 
@@ -118,10 +117,9 @@ export const FormBlock: React.FC<
           }
         } catch (err) {
           console.warn(err)
+          clearTimeout(loadingTimerID)
           setIsLoading(false)
-          setError({
-            message: 'Something went wrong.',
-          })
+          setFailed(true)
         }
       }
 
@@ -149,7 +147,7 @@ export const FormBlock: React.FC<
               <RichText data={confirmationMessage} />
             )}
             {isLoading && !hasSubmitted && <p>Wysyłanie…</p>}
-            {error && <div>{`${error.status || '500'}: ${error.message || ''}`}</div>}
+            {failed && <SubmitFailedNotice contact={contact} />}
             {!hasSubmitted && (
               <form id={formID} onSubmit={handleSubmit(onSubmit)}>
                 <div className="mb-4 last:mb-0">
@@ -196,3 +194,37 @@ export const FormBlock: React.FC<
     </section>
   )
 }
+
+const SubmitFailedNotice: React.FC<{ contact?: Contact }> = ({ contact }) => (
+  <div
+    className="border-action text-ink mb-6 rounded-[20px] border-2 bg-[#fdecee] px-5 py-4"
+    role="alert"
+  >
+    <p className="font-extrabold">Nie udało się wysłać formularza.</p>
+    <p className="mt-1">
+      Przepraszamy, coś poszło nie tak. Spróbuj ponownie za chwilę albo skontaktuj się z nami
+      bezpośrednio
+      {contact?.phone || contact?.email ? ':' : '.'}
+    </p>
+    {(contact?.phone || contact?.email) && (
+      <ul className="mt-2 flex flex-col gap-1 font-extrabold">
+        {contact.phone && (
+          <li>
+            Telefon:{' '}
+            <a className="text-brand underline" href={telHref(contact.phone)}>
+              {contact.phone}
+            </a>
+          </li>
+        )}
+        {contact.email && (
+          <li>
+            E-mail:{' '}
+            <a className="text-brand break-all underline" href={`mailto:${contact.email}`}>
+              {contact.email}
+            </a>
+          </li>
+        )}
+      </ul>
+    )}
+  </div>
+)

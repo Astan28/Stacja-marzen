@@ -6,7 +6,7 @@ import React from 'react'
 
 import type { ReviewsCarouselBlock as Props } from '@/payload-types'
 
-import { ReviewsCarouselClient } from './ReviewsCarouselClient'
+import { ReviewsTrain } from './ReviewsTrain'
 
 // A dedicated review (not a page) is the usual, so this fetches every review
 // directly instead of requiring an editor to also pick them on this block.
@@ -36,10 +36,11 @@ export const ReviewsCarouselBlock: React.FC<Props> = async ({ heading, ratingSum
           {heading}
         </h2>
         {ratingSummary && <p className="mt-2 text-center font-extrabold">{ratingSummary}</p>}
+      </div>
 
-        <div className="mt-10">
-          <ReviewsCarouselClient reviews={reviews} />
-        </div>
+      {/* Outside content-width so the train runs off both edges of the screen. */}
+      <div className="mt-10">
+        <ReviewsTrain reviews={reviews} />
       </div>
     </section>
   )

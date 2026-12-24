@@ -1,10 +1,6 @@
 import type { Block } from 'payload'
 
-/**
- * A fixed set, like `eventCategories` in `Events.ts`: the filter pills above the grid
- * only read well with a handful of options, so this is a developer choice, not an
- * editable list. The client picks one of these for each photo instead.
- */
+// The site no longer filters by these; the field stays (hidden) until its column is dropped.
 export const facilityCategories = [
   { label: 'Sale zabaw', value: 'sale' },
   { label: 'Korytarze', value: 'korytarz' },
@@ -14,9 +10,9 @@ export const facilityCategories = [
 export type FacilityCategory = (typeof facilityCategories)[number]['value']
 
 /**
- * "Nasza placówka": a filterable photo mosaic with a lightbox, matching
- * `design/zdjecia-placowka.html`. Unlike the events gallery, these photos are not dated
- * or titled, so they live directly on the page instead of their own collection.
+ * "Nasza placówka": a photo mosaic with a lightbox, matching `design/zdjecia-placowka.html`.
+ * Unlike the events gallery, these photos are not dated or titled, so they live directly
+ * on the page instead of their own collection.
  */
 export const FacilityGallery: Block = {
   slug: 'facilityGallery',
@@ -51,6 +47,7 @@ export const FacilityGallery: Block = {
           required: true,
           defaultValue: 'sale',
           options: [...facilityCategories],
+          admin: { hidden: true },
         },
         {
           name: 'large',

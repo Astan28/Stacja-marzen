@@ -1,8 +1,8 @@
 const CardSkeleton = () => (
-  <li className="min-w-0 flex-[1_1_320px]">
-    <div className="rounded-card overflow-hidden bg-white">
+  <li className="min-w-0">
+    <div className="bg-white p-3.5 pb-0 shadow-[0_12px_28px_rgba(20,54,93,0.18)]">
       <div className="aspect-square animate-pulse bg-black/5" />
-      <div className="flex flex-col gap-2 px-6 pt-[18px] pb-[22px]">
+      <div className="flex flex-col items-center gap-2 px-2 pt-4 pb-5">
         <div className="h-[22px] w-3/4 animate-pulse rounded bg-black/5" />
         <div className="h-[15px] w-1/3 animate-pulse rounded bg-black/5" />
       </div>
@@ -28,7 +28,7 @@ export default function Loading() {
           ))}
         </div>
 
-        <ul className="flex flex-wrap gap-6">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-x-9 gap-y-11 py-2">
           {Array.from({ length: 12 }).map((_, index) => (
             <CardSkeleton key={index} />
           ))}
