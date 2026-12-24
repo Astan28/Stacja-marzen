@@ -37,7 +37,6 @@ type AllPageSlug =
   | 'zdjecia-placowki'
   | 'do-pobrania'
   | 'kontakt'
-  | 'opinie'
   | 'rekrutacja'
   | 'adaptacja'
   | 'cennik'
@@ -173,9 +172,8 @@ for (const photo of facilityGalleryPage.photos) {
   })
 }
 
-const reviewIds: number[] = []
 for (const [index, review] of reviews.entries()) {
-  reviewIds.push(await ensureReview(review, index + 1))
+  await ensureReview(review, index + 1)
 }
 
 const pageIds = {} as Record<AllPageSlug, number>
@@ -227,28 +225,6 @@ pageIds['do-pobrania'] = await ensurePage('do-pobrania', {
     },
   ],
 })
-
-pageIds.opinie =
-  (await findPageId('opinie')) ??
-  (
-    await payload.create({
-      collection: 'pages',
-      data: {
-        title: 'Opinie rodziców',
-        slug: 'opinie',
-        generateSlug: false,
-        _status: 'published',
-        layout: [
-          {
-            blockType: 'reviewsCarousel',
-            heading: 'Opinie rodziców',
-            ratingSummary: '5,0 / 5 · 10 opinii w Google',
-          },
-        ],
-      },
-      context,
-    })
-  ).id
 
 const richText = (paragraphs: string[]) => ({
   root: {
@@ -522,8 +498,6 @@ if (!(await findPageId('home'))) {
           anchor: 'opinie',
           heading: 'Co mówią rodzice',
           ratingSummary: '5,0 / 5 · 10 opinii w Google',
-          reviews: reviewIds.slice(0, 3),
-          button: toPage('opinie', 'Wszystkie opinie'),
         },
         {
           blockType: 'ticket',
@@ -596,7 +570,6 @@ if (!header.navItems?.length) {
             { link: toPage('do-pobrania', 'Do pobrania') },
           ],
         },
-        item('opinie', 'Opinie'),
         item('kontakt', 'Kontakt'),
       ],
       cta: toPage('rekrutacja', 'Zapisz dziecko'),

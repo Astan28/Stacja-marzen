@@ -3,18 +3,12 @@ import React from 'react'
 import type { ReviewsPreviewBlock as Props } from '@/payload-types'
 
 import { ReviewsTrain } from '@/blocks/ReviewsCarousel/ReviewsTrain'
-import { ButtonLink } from '@/components/ButtonLink'
-import { resolveLink } from '@/utilities/resolveLink'
+import { getReviews } from '@/utilities/getReviews'
 
-export const ReviewsPreviewBlock: React.FC<Props> = ({
-  heading,
-  ratingSummary,
-  reviews,
-  button,
-  anchor,
-}) => {
-  const link = resolveLink(button)
-  const items = reviews.filter((review) => typeof review === 'object')
+export const ReviewsPreviewBlock: React.FC<Props> = async ({ heading, ratingSummary, anchor }) => {
+  const reviews = await getReviews()
+
+  if (reviews.length === 0) return null
 
   return (
     <section className="bg-reviews text-navy py-20" id={anchor || undefined}>
@@ -27,16 +21,8 @@ export const ReviewsPreviewBlock: React.FC<Props> = ({
 
       {/* Outside content-width so the train runs off both edges of the screen. */}
       <div className="mt-10">
-        <ReviewsTrain reviews={items} />
+        <ReviewsTrain reviews={reviews} />
       </div>
-
-      {link && (
-        <div className="content-width mt-9 text-center">
-          <ButtonLink href={link.href} newTab={link.newTab} size="lg" variant="navy">
-            {link.label}
-          </ButtonLink>
-        </div>
-      )}
     </section>
   )
 }

@@ -1,28 +1,10 @@
-import type { Config } from 'src/payload-types'
-
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
 import React from 'react'
 
 import type { ReviewsCarouselBlock as Props } from '@/payload-types'
 
+import { getReviews } from '@/utilities/getReviews'
+
 import { ReviewsTrain } from './ReviewsTrain'
-
-// A dedicated review (not a page) is the usual, so this fetches every review
-// directly instead of requiring an editor to also pick them on this block.
-const getReviews = async (): Promise<Config['collections']['reviews'][]> => {
-  const payload = await getPayload({ config: configPromise })
-
-  const { docs } = await payload.find({
-    collection: 'reviews',
-    sort: 'order',
-    depth: 0,
-    limit: 0,
-    overrideAccess: false,
-  })
-
-  return docs
-}
 
 export const ReviewsCarouselBlock: React.FC<Props> = async ({ heading, ratingSummary, anchor }) => {
   const reviews = await getReviews()

@@ -382,10 +382,7 @@ export interface ReviewsPreviewBlock {
    * Wpisywane ręcznie, np. „5,0 / 5 · 10 opinii w Google”.
    */
   ratingSummary?: string | null;
-  /**
-   * Kolejność na liście to kolejność na stronie.
-   */
-  reviews: (number | Review)[];
+  reviews?: (number | Review)[] | null;
   button?: {
     label?: string | null;
     type?: ('reference' | 'custom') | null;

@@ -13,7 +13,6 @@ const pageLinks = [
   '/plan-dnia',
   '/do-pobrania',
   '/kontakt',
-  '/opinie',
 ]
 
 const horizontalOverflow = (page: Page) =>
@@ -213,20 +212,18 @@ test.describe('oferta-dodatkowa page', () => {
   })
 })
 
-test.describe('opinie page', () => {
-  test('shows the reviews as a train you can scroll along', async ({ page }) => {
-    await page.goto('/opinie')
-    const main = page.getByRole('main')
+test.describe('home page reviews', () => {
+  test('shows every review as a train you can scroll along', async ({ page }) => {
+    await page.goto('/')
+    const section = page.locator('#opinie')
 
-    await expect(
-      main.getByRole('heading', { level: 2, name: 'Opinie rodziców', exact: true }),
-    ).toBeVisible()
-    await expect(main.getByText('Katarzyna')).toBeVisible()
+    await expect(section.getByText('Katarzyna')).toBeVisible()
+    await expect(section.getByRole('link', { name: 'Wszystkie opinie' })).toHaveCount(0)
 
-    const track = main.getByRole('list', { name: 'Opinie rodziców' })
+    const track = section.getByRole('list', { name: 'Opinie rodziców' })
     await expect(track.getByRole('listitem')).toHaveCount(10)
 
-    await main.getByRole('button', { name: 'Następna opinia' }).click()
+    await section.getByRole('button', { name: 'Następna opinia' }).click()
     await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
   })
 })
